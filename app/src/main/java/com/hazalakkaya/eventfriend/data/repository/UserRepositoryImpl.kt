@@ -1,0 +1,62 @@
+package com.hazalakkaya.eventfriend.data.repository
+
+import com.hazalakkaya.eventfriend.data.mapper.toDomain
+import com.hazalakkaya.eventfriend.data.remote.api.ApiService
+import com.hazalakkaya.eventfriend.data.remote.dto.UpdateUserRequestDto
+import com.hazalakkaya.eventfriend.domain.model.PublicUser
+import com.hazalakkaya.eventfriend.domain.model.User
+import com.hazalakkaya.eventfriend.domain.repository.UserRepository
+import javax.inject.Inject
+
+class UserRepositoryImpl @Inject constructor(
+    private val api: ApiService
+) : UserRepository {
+
+    override suspend fun getCurrentUser(): Result<User> = safeApiCall {
+        val response = api.getCurrentUser()
+        val body = response.body()
+
+        if (response.isSuccessful && body?.success == true && body.data != null) {
+            body.data.toDomain()
+        } else {
+            throw Exception(body?.message ?: "Failed to get user")
+        }
+    }
+
+    override suspend fun getPublicProfile(username: String): Result<PublicUser> = safeApiCall {
+        val response = api.getPublicProfile(username)
+        val body = response.body()
+
+        if (response.isSuccessful && body?.success == true && body.data != null) {
+            body.data.toDomain()
+        } else {
+            throw Exception(body?.message ?: "User not found")
+        }
+    }
+
+    override suspend fun updateProfile(
+        fullName: String?,
+        username: String?,
+        email: String?,
+        birthday: String?,
+        phoneNumber: String?,
+        interests: List<String>?
+    ): Result<User> = safeApiCall {
+        val request =
+            UpdateUserRequestDto(fullName, username, email, birthday, phoneNumber, interests)
+        val response = api.updateCurrentUser(request)
+        val body = response.body()
+
+        if (response.isSuccessful && body?.success == true && body.data != null) {
+            body.data.toDomain()
+        } else {
+            throw Exception(body?.message ?: "Failed to update profile")
+        }
+    }
+
+    private inline fun <T> safeApiCall(block: () -> T): Result<T> = try {
+        Result.success(block())
+    } catch (e: Exception) {
+        Result.failure(e)
+    }
+}
