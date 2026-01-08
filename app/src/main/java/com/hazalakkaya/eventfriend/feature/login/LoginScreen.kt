@@ -24,12 +24,18 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.CheckboxDefaults
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
+import androidx.compose.material3.Snackbar
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -70,24 +76,69 @@ fun LoginScreen(
 ) {
     LogComposableLifecycle("LoginScreen")
 
-    LoginScreenContent(
-        onLoginClick = onLoginSuccess,
-        onForgotPasswordClick = onNavigateToForgotPassword,
-        onRegisterClick = onNavigateToRegister
-    )
+    val uiState by viewModel.uiState.collectAsState()
+    val snackbarHostState = remember { SnackbarHostState() }
+
+    // Navigate on success
+    LaunchedEffect(uiState.isSuccess) {
+        if (uiState.isSuccess) {
+            onLoginSuccess()
+            viewModel.resetState()
+        }
+    }
+
+    // Show error in snackbar
+    LaunchedEffect(uiState.error) {
+        uiState.error?.let { error ->
+            snackbarHostState.showSnackbar(error)
+            viewModel.clearError()
+        }
+    }
+
+    Box(modifier = Modifier.fillMaxSize()) {
+        LoginScreenContent(
+            email = uiState.email,
+            password = uiState.password,
+            rememberMe = uiState.rememberMe,
+            isLoading = uiState.isLoading,
+            onEmailChange = viewModel::updateEmail,
+            onPasswordChange = viewModel::updatePassword,
+            onRememberMeChange = viewModel::updateRememberMe,
+            onLoginClick = viewModel::login,
+            onForgotPasswordClick = onNavigateToForgotPassword,
+            onRegisterClick = onNavigateToRegister
+        )
+
+        SnackbarHost(
+            hostState = snackbarHostState,
+            modifier = Modifier
+                .align(Alignment.BottomCenter)
+                .padding(16.dp)
+        ) { data ->
+            Snackbar(
+                snackbarData = data,
+                containerColor = Color(0xFFB71C1C),
+                contentColor = Color.White
+            )
+        }
+    }
 }
 
 @Composable
 fun LoginScreenContent(
     modifier: Modifier = Modifier,
+    email: String = "",
+    password: String = "",
+    rememberMe: Boolean = false,
+    isLoading: Boolean = false,
+    onEmailChange: (String) -> Unit = {},
+    onPasswordChange: (String) -> Unit = {},
+    onRememberMeChange: (Boolean) -> Unit = {},
     onLoginClick: () -> Unit = {},
     onForgotPasswordClick: () -> Unit = {},
     onRegisterClick: () -> Unit = {}
 ) {
-    var username by remember { mutableStateOf("") }
-    var password by remember { mutableStateOf("") }
     var passwordVisible by remember { mutableStateOf(false) }
-    var rememberMe by remember { mutableStateOf(false) }
 
     Box(
         modifier = modifier
@@ -115,13 +166,15 @@ fun LoginScreenContent(
 
             Spacer(modifier = Modifier.height(60.dp))
 
-            // Username Field
+            // Email Field
             OutlinedTextField(
-                value = username,
-                onValueChange = { username = it },
+                value = email,
+                onValueChange = onEmailChange,
                 label = { Text(stringResource(R.string.login_username)) },
                 modifier = Modifier.fillMaxWidth(),
                 singleLine = true,
+                enabled = !isLoading,
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email),
                 colors = OutlinedTextFieldDefaults.colors(
                     focusedBorderColor = PurpleAccent,
                     unfocusedBorderColor = TextFieldBorder,
@@ -129,7 +182,9 @@ fun LoginScreenContent(
                     unfocusedLabelColor = Color.Gray,
                     cursorColor = PurpleAccent,
                     focusedTextColor = Color.White,
-                    unfocusedTextColor = Color.White
+                    unfocusedTextColor = Color.White,
+                    disabledBorderColor = TextFieldBorder.copy(alpha = 0.5f),
+                    disabledTextColor = Color.White.copy(alpha = 0.5f)
                 ),
                 shape = RoundedCornerShape(8.dp)
             )
@@ -139,10 +194,11 @@ fun LoginScreenContent(
             // Password Field
             OutlinedTextField(
                 value = password,
-                onValueChange = { password = it },
+                onValueChange = onPasswordChange,
                 label = { Text(stringResource(R.string.login_password)) },
                 modifier = Modifier.fillMaxWidth(),
                 singleLine = true,
+                enabled = !isLoading,
                 visualTransformation = if (passwordVisible) VisualTransformation.None else PasswordVisualTransformation(),
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
                 trailingIcon = {
@@ -161,7 +217,9 @@ fun LoginScreenContent(
                     unfocusedLabelColor = Color.Gray,
                     cursorColor = PurpleAccent,
                     focusedTextColor = Color.White,
-                    unfocusedTextColor = Color.White
+                    unfocusedTextColor = Color.White,
+                    disabledBorderColor = TextFieldBorder.copy(alpha = 0.5f),
+                    disabledTextColor = Color.White.copy(alpha = 0.5f)
                 ),
                 shape = RoundedCornerShape(8.dp)
             )
@@ -176,11 +234,12 @@ fun LoginScreenContent(
             ) {
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
-                    modifier = Modifier.clickable { rememberMe = !rememberMe }
+                    modifier = Modifier.clickable(enabled = !isLoading) { onRememberMeChange(!rememberMe) }
                 ) {
                     Checkbox(
                         checked = rememberMe,
-                        onCheckedChange = { rememberMe = it },
+                        onCheckedChange = onRememberMeChange,
+                        enabled = !isLoading,
                         colors = CheckboxDefaults.colors(
                             checkedColor = PurpleAccent,
                             uncheckedColor = Color.Gray,
@@ -198,7 +257,7 @@ fun LoginScreenContent(
                     text = stringResource(R.string.login_forgot_password),
                     color = Color.White,
                     fontSize = 14.sp,
-                    modifier = Modifier.clickable { onForgotPasswordClick() }
+                    modifier = Modifier.clickable(enabled = !isLoading) { onForgotPasswordClick() }
                 )
             }
 
@@ -207,12 +266,14 @@ fun LoginScreenContent(
             // Login Button
             Button(
                 onClick = onLoginClick,
+                enabled = !isLoading,
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(56.dp),
                 shape = RoundedCornerShape(28.dp),
                 colors = ButtonDefaults.buttonColors(
-                    containerColor = Color.Transparent
+                    containerColor = Color.Transparent,
+                    disabledContainerColor = Color.Transparent
                 )
             ) {
                 Box(
@@ -220,18 +281,30 @@ fun LoginScreenContent(
                         .fillMaxSize()
                         .background(
                             brush = Brush.horizontalGradient(
-                                colors = listOf(PurpleAccent, PurpleLight)
+                                colors = if (isLoading) {
+                                    listOf(PurpleAccent.copy(alpha = 0.5f), PurpleLight.copy(alpha = 0.5f))
+                                } else {
+                                    listOf(PurpleAccent, PurpleLight)
+                                }
                             ),
                             shape = RoundedCornerShape(28.dp)
                         ),
                     contentAlignment = Alignment.Center
                 ) {
-                    Text(
-                        text = stringResource(R.string.btn_login),
-                        color = Color.White,
-                        fontSize = 16.sp,
-                        fontWeight = FontWeight.SemiBold
-                    )
+                    if (isLoading) {
+                        CircularProgressIndicator(
+                            color = Color.White,
+                            modifier = Modifier.size(24.dp),
+                            strokeWidth = 2.dp
+                        )
+                    } else {
+                        Text(
+                            text = stringResource(R.string.btn_login),
+                            color = Color.White,
+                            fontSize = 16.sp,
+                            fontWeight = FontWeight.SemiBold
+                        )
+                    }
                 }
             }
 
@@ -249,7 +322,7 @@ fun LoginScreenContent(
                     color = PurpleAccent,
                     fontSize = 14.sp,
                     fontWeight = FontWeight.SemiBold,
-                    modifier = Modifier.clickable { onRegisterClick() }
+                    modifier = Modifier.clickable(enabled = !isLoading) { onRegisterClick() }
                 )
             }
         }
@@ -328,5 +401,17 @@ fun WaveBackground(modifier: Modifier = Modifier) {
 fun LoginScreenPreview() {
     EventFriendTheme {
         LoginScreenContent()
+    }
+}
+
+@Preview(uiMode = Configuration.UI_MODE_NIGHT_YES, showBackground = true)
+@Composable
+fun LoginScreenLoadingPreview() {
+    EventFriendTheme {
+        LoginScreenContent(
+            email = "test@example.com",
+            password = "password",
+            isLoading = true
+        )
     }
 }

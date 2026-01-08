@@ -48,3 +48,15 @@ class IsLoggedInUseCase @Inject constructor(
 ) {
     operator fun invoke(): Flow<Boolean> = authRepository.isLoggedIn()
 }
+
+class ForgotPasswordUseCase @Inject constructor(
+    private val authRepository: AuthRepository
+) {
+    suspend operator fun invoke(email: String): Result<Unit> {
+        if (email.isBlank()) return Result.failure(IllegalArgumentException("E-posta adresi gerekli"))
+        if (!android.util.Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
+            return Result.failure(IllegalArgumentException("Geçersiz e-posta formatı"))
+        }
+        return authRepository.forgotPassword(email)
+    }
+}

@@ -3,6 +3,7 @@ package com.hazalakkaya.eventfriend.data.repository
 import com.hazalakkaya.eventfriend.core.util.TokenManager
 import com.hazalakkaya.eventfriend.data.mapper.toDomain
 import com.hazalakkaya.eventfriend.data.remote.api.ApiService
+import com.hazalakkaya.eventfriend.data.remote.dto.ForgotPasswordRequestDto
 import com.hazalakkaya.eventfriend.data.remote.dto.LoginRequestDto
 import com.hazalakkaya.eventfriend.data.remote.dto.RegisterRequestDto
 import com.hazalakkaya.eventfriend.data.remote.dto.TokenRefreshRequestDto
@@ -86,5 +87,17 @@ class AuthRepositoryImpl @Inject constructor(
         Result.success(block())
     } catch (e: Exception) {
         Result.failure(e)
+    }
+
+    override suspend fun forgotPassword(email: String): Result<Unit> = safeApiCall {
+        val request = ForgotPasswordRequestDto(email)
+        val response = api.forgotPassword(request)
+        val body = response.body()
+
+        if (response.isSuccessful && body?.success == true) {
+            Unit
+        } else {
+            throw Exception(body?.message ?: "Şifre sıfırlama isteği başarısız")
+        }
     }
 }

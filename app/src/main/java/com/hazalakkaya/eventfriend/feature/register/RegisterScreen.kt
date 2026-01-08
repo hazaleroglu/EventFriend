@@ -22,12 +22,18 @@ import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material.icons.filled.VisibilityOff
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
+import androidx.compose.material3.Snackbar
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -65,25 +71,76 @@ fun RegisterScreen(
 ) {
     LogComposableLifecycle("RegisterScreen")
 
-    RegisterScreenContent(
-        onRegisterClick = onRegisterSuccess,
-        onBackClick = onBackClick,
-        onLoginClick = onNavigateToLogin
-    )
+    val uiState by viewModel.uiState.collectAsState()
+    val snackbarHostState = remember { SnackbarHostState() }
+
+    // Navigate on success
+    LaunchedEffect(uiState.isSuccess) {
+        if (uiState.isSuccess) {
+            onRegisterSuccess()
+            viewModel.resetState()
+        }
+    }
+
+    // Show error in snackbar
+    LaunchedEffect(uiState.error) {
+        uiState.error?.let { error ->
+            snackbarHostState.showSnackbar(error)
+            viewModel.clearError()
+        }
+    }
+
+    Box(modifier = Modifier.fillMaxSize()) {
+        RegisterScreenContent(
+            fullName = uiState.fullName,
+            email = uiState.email,
+            username = uiState.username,
+            password = uiState.password,
+            confirmPassword = uiState.confirmPassword,
+            isLoading = uiState.isLoading,
+            onFullNameChange = viewModel::updateFullName,
+            onEmailChange = viewModel::updateEmail,
+            onUsernameChange = viewModel::updateUsername,
+            onPasswordChange = viewModel::updatePassword,
+            onConfirmPasswordChange = viewModel::updateConfirmPassword,
+            onRegisterClick = viewModel::register,
+            onBackClick = onBackClick,
+            onLoginClick = onNavigateToLogin
+        )
+
+        SnackbarHost(
+            hostState = snackbarHostState,
+            modifier = Modifier
+                .align(Alignment.BottomCenter)
+                .padding(16.dp)
+        ) { data ->
+            Snackbar(
+                snackbarData = data,
+                containerColor = Color(0xFFB71C1C),
+                contentColor = Color.White
+            )
+        }
+    }
 }
 
 @Composable
 fun RegisterScreenContent(
     modifier: Modifier = Modifier,
+    fullName: String = "",
+    email: String = "",
+    username: String = "",
+    password: String = "",
+    confirmPassword: String = "",
+    isLoading: Boolean = false,
+    onFullNameChange: (String) -> Unit = {},
+    onEmailChange: (String) -> Unit = {},
+    onUsernameChange: (String) -> Unit = {},
+    onPasswordChange: (String) -> Unit = {},
+    onConfirmPasswordChange: (String) -> Unit = {},
     onRegisterClick: () -> Unit = {},
     onBackClick: () -> Unit = {},
     onLoginClick: () -> Unit = {}
 ) {
-    var fullName by remember { mutableStateOf("") }
-    var email by remember { mutableStateOf("") }
-    var username by remember { mutableStateOf("") }
-    var password by remember { mutableStateOf("") }
-    var confirmPassword by remember { mutableStateOf("") }
     var passwordVisible by remember { mutableStateOf(false) }
     var confirmPasswordVisible by remember { mutableStateOf(false) }
 
@@ -103,6 +160,7 @@ fun RegisterScreenContent(
         // Back button
         IconButton(
             onClick = onBackClick,
+            enabled = !isLoading,
             modifier = Modifier
                 .padding(16.dp)
                 .align(Alignment.TopStart)
@@ -143,10 +201,11 @@ fun RegisterScreenContent(
             // Full Name Field
             OutlinedTextField(
                 value = fullName,
-                onValueChange = { fullName = it },
+                onValueChange = onFullNameChange,
                 label = { Text(stringResource(R.string.register_full_name)) },
                 modifier = Modifier.fillMaxWidth(),
                 singleLine = true,
+                enabled = !isLoading,
                 colors = outlinedTextFieldColors(),
                 shape = RoundedCornerShape(8.dp)
             )
@@ -156,10 +215,11 @@ fun RegisterScreenContent(
             // Email Field
             OutlinedTextField(
                 value = email,
-                onValueChange = { email = it },
+                onValueChange = onEmailChange,
                 label = { Text(stringResource(R.string.register_email)) },
                 modifier = Modifier.fillMaxWidth(),
                 singleLine = true,
+                enabled = !isLoading,
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email),
                 colors = outlinedTextFieldColors(),
                 shape = RoundedCornerShape(8.dp)
@@ -170,10 +230,11 @@ fun RegisterScreenContent(
             // Username Field
             OutlinedTextField(
                 value = username,
-                onValueChange = { username = it },
+                onValueChange = onUsernameChange,
                 label = { Text(stringResource(R.string.register_username)) },
                 modifier = Modifier.fillMaxWidth(),
                 singleLine = true,
+                enabled = !isLoading,
                 colors = outlinedTextFieldColors(),
                 shape = RoundedCornerShape(8.dp)
             )
@@ -183,10 +244,11 @@ fun RegisterScreenContent(
             // Password Field
             OutlinedTextField(
                 value = password,
-                onValueChange = { password = it },
+                onValueChange = onPasswordChange,
                 label = { Text(stringResource(R.string.register_password)) },
                 modifier = Modifier.fillMaxWidth(),
                 singleLine = true,
+                enabled = !isLoading,
                 visualTransformation = if (passwordVisible) VisualTransformation.None else PasswordVisualTransformation(),
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
                 trailingIcon = {
@@ -207,10 +269,11 @@ fun RegisterScreenContent(
             // Confirm Password Field
             OutlinedTextField(
                 value = confirmPassword,
-                onValueChange = { confirmPassword = it },
+                onValueChange = onConfirmPasswordChange,
                 label = { Text(stringResource(R.string.register_confirm_password)) },
                 modifier = Modifier.fillMaxWidth(),
                 singleLine = true,
+                enabled = !isLoading,
                 visualTransformation = if (confirmPasswordVisible) VisualTransformation.None else PasswordVisualTransformation(),
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
                 trailingIcon = {
@@ -231,12 +294,14 @@ fun RegisterScreenContent(
             // Register Button
             Button(
                 onClick = onRegisterClick,
+                enabled = !isLoading,
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(56.dp),
                 shape = RoundedCornerShape(28.dp),
                 colors = ButtonDefaults.buttonColors(
-                    containerColor = Color.Transparent
+                    containerColor = Color.Transparent,
+                    disabledContainerColor = Color.Transparent
                 )
             ) {
                 Box(
@@ -244,18 +309,33 @@ fun RegisterScreenContent(
                         .fillMaxSize()
                         .background(
                             brush = Brush.horizontalGradient(
-                                colors = listOf(PurpleAccent, PurpleLight)
+                                colors = if (isLoading) {
+                                    listOf(
+                                        PurpleAccent.copy(alpha = 0.5f),
+                                        PurpleLight.copy(alpha = 0.5f)
+                                    )
+                                } else {
+                                    listOf(PurpleAccent, PurpleLight)
+                                }
                             ),
                             shape = RoundedCornerShape(28.dp)
                         ),
                     contentAlignment = Alignment.Center
                 ) {
-                    Text(
-                        text = stringResource(R.string.register_button),
-                        color = Color.White,
-                        fontSize = 16.sp,
-                        fontWeight = FontWeight.SemiBold
-                    )
+                    if (isLoading) {
+                        CircularProgressIndicator(
+                            color = Color.White,
+                            modifier = Modifier.size(24.dp),
+                            strokeWidth = 2.dp
+                        )
+                    } else {
+                        Text(
+                            text = stringResource(R.string.register_button),
+                            color = Color.White,
+                            fontSize = 16.sp,
+                            fontWeight = FontWeight.SemiBold
+                        )
+                    }
                 }
             }
 
@@ -273,7 +353,7 @@ fun RegisterScreenContent(
                     color = PurpleAccent,
                     fontSize = 14.sp,
                     fontWeight = FontWeight.SemiBold,
-                    modifier = Modifier.clickable { onLoginClick() }
+                    modifier = Modifier.clickable(enabled = !isLoading) { onLoginClick() }
                 )
             }
 
@@ -290,7 +370,10 @@ private fun outlinedTextFieldColors() = OutlinedTextFieldDefaults.colors(
     unfocusedLabelColor = Color.Gray,
     cursorColor = PurpleAccent,
     focusedTextColor = Color.White,
-    unfocusedTextColor = Color.White
+    unfocusedTextColor = Color.White,
+    disabledBorderColor = TextFieldBorder.copy(alpha = 0.5f),
+    disabledTextColor = Color.White.copy(alpha = 0.5f),
+    disabledLabelColor = Color.Gray.copy(alpha = 0.5f)
 )
 
 @Preview(uiMode = Configuration.UI_MODE_NIGHT_YES, showBackground = true)
@@ -298,5 +381,20 @@ private fun outlinedTextFieldColors() = OutlinedTextFieldDefaults.colors(
 fun RegisterScreenPreview() {
     EventFriendTheme {
         RegisterScreenContent()
+    }
+}
+
+@Preview(uiMode = Configuration.UI_MODE_NIGHT_YES, showBackground = true)
+@Composable
+fun RegisterScreenLoadingPreview() {
+    EventFriendTheme {
+        RegisterScreenContent(
+            fullName = "Test User",
+            email = "test@example.com",
+            username = "testuser",
+            password = "password",
+            confirmPassword = "password",
+            isLoading = true
+        )
     }
 }

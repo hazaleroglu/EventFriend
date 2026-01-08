@@ -17,5 +17,6 @@ interface AuthRepository {
     suspend fun login(email: String, password: String): Result<AuthResult>
     suspend fun refreshToken(): Result<String>
     suspend fun logout(): Result<Unit>
+    suspend fun forgotPassword(email: String): Result<Unit>
     fun isLoggedIn(): Flow<Boolean>
 }

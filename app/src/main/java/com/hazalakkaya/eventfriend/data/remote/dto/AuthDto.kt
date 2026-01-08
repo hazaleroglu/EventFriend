@@ -32,3 +32,7 @@ data class TokenRefreshResponseDto(
     val tokenType: String,
     val expiresIn: Long
 )
+
+data class ForgotPasswordRequestDto(
+    val email: String
+)

@@ -5,6 +5,7 @@ import com.hazalakkaya.eventfriend.data.remote.dto.AuthResponseDto
 import com.hazalakkaya.eventfriend.data.remote.dto.CreateEventRequestDto
 import com.hazalakkaya.eventfriend.data.remote.dto.EventDetailResponseDto
 import com.hazalakkaya.eventfriend.data.remote.dto.EventResponseDto
+import com.hazalakkaya.eventfriend.data.remote.dto.ForgotPasswordRequestDto
 import com.hazalakkaya.eventfriend.data.remote.dto.LoginRequestDto
 import com.hazalakkaya.eventfriend.data.remote.dto.NotificationResponseDto
 import com.hazalakkaya.eventfriend.data.remote.dto.PageResponseDto
@@ -39,6 +40,9 @@ interface ApiService {
 
     @POST("api/v1/auth/logout")
     suspend fun logout(): Response<ApiResponseDto<Unit>>
+
+    @POST("api/v1/auth/forgot-password")
+    suspend fun forgotPassword(@Body request: ForgotPasswordRequestDto): Response<ApiResponseDto<Unit>>
 
     // ==================== USER ====================
     @GET("api/v1/users/me")
