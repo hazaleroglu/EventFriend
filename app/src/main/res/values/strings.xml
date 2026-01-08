@@ -10,17 +10,18 @@
     <string name="nav_profile">Profil</string>
 
     <!-- OnBoarding -->
-    <string name="onboarding_title">EventFriend\'e Hoş Geldiniz!</string>
+    <string name="onboarding_title">EventFriend\'e \nHoş Geldiniz!</string>
     <string name="onboarding_welcome_title">Yakınındaki Etkinlikleri Keşfet</string>
-    <string name="onboarding_welcome_desc">Konserlerden spora, \ilgi alanına uygun etkinlikleri \keşfet ve dilediğine katıl</string>
-    <string name="onboarding_plan_title">Etkinlik Oluştur ve Davet Et</string>
-    <string name="onboarding_plan_desc">Kendi etkinliğini planla, \arkadaşlarını davet et \ve birlikte zaman geçir</string>
+    <string name="onboarding_welcome_desc">Konserlerden spora, ilgi alanına uygun etkinlikleri keşfet ve dilediğine katıl</string>
+    <string name="onboarding_plan_title">Etkinlik Oluştur, Davet Et</string>
+    <string name="onboarding_plan_desc">Kendi etkinliğini planla, arkadaşlarını davet et ve birlikte zaman geçir</string>
     <string name="onboarding_discover_title">Unutulmaz Anılar Biriktir</string>
-    <string name="onboarding_discover_desc">Yeni insanlarla tanış, \anılarını paylaş \ve sosyal hayatını canlandır</string>
+    <string name="onboarding_discover_desc">Yeni insanlarla tanış, anılarını paylaş \ve sosyal hayatını canlandır</string>
 
     <!-- Buttons -->
     <string name="btn_next">İleri</string>
     <string name="btn_get_started">Hadi Başlayalım!</string>
+    <string name="btn_login">Giriş Yap</string>
 
     <!-- Profile -->
     <string name="profile_title">Profil</string>
@@ -30,4 +31,12 @@
     <string name="theme_system">Sistem</string>
     <string name="theme_light">Açık</string>
     <string name="theme_dark">Koyu</string>
+
+    <!-- Login -->
+    <string name="login_username">Kullanıcı adı</string>
+    <string name="login_password">Şifre</string>
+    <string name="login_remember_me">Beni hatırla</string>
+    <string name="login_forgot_password">Şifremi unuttum</string>
+    <string name="login_no_account">Hesabın yok mu?</string>
+    <string name="login_register">Kayıt ol</string>
 </resources>

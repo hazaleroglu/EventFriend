@@ -1,6 +1,7 @@
 package com.hazalakkaya.eventfriend.feature.onboarding
 
 import android.content.res.Configuration
+import androidx.activity.compose.BackHandler
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import androidx.compose.animation.animateColorAsState
@@ -42,11 +43,14 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import com.hazalakkaya.eventfriend.R
+import com.hazalakkaya.eventfriend.core.ui.theme.BackgroundColor
 import com.hazalakkaya.eventfriend.core.ui.theme.EventFriendTheme
+import com.hazalakkaya.eventfriend.core.ui.theme.PurpleAccent
 import com.hazalakkaya.eventfriend.core.util.LogComposableLifecycle
 import kotlinx.coroutines.launch
 
 data class OnBoardingPage(
+    @StringRes val welcomeTitleResId: Int? = null,
     @StringRes val titleResId: Int?,
     @StringRes val descriptionResId: Int,
     @DrawableRes val imageRes: Int
@@ -54,19 +58,20 @@ data class OnBoardingPage(
 
 val onBoardingPages = listOf(
     OnBoardingPage(
+        welcomeTitleResId = R.string.onboarding_title,
         titleResId = R.string.onboarding_welcome_title,
         descriptionResId = R.string.onboarding_welcome_desc,
-        imageRes = R.drawable.ic_launcher_background
+        imageRes = R.drawable.onboarding_first
     ),
     OnBoardingPage(
-        titleResId = null,
+        titleResId = R.string.onboarding_plan_title,
         descriptionResId = R.string.onboarding_plan_desc,
-        imageRes = R.drawable.ic_launcher_background
+        imageRes = R.drawable.onboarding_second
     ),
     OnBoardingPage(
-        titleResId = null,
+        titleResId = R.string.onboarding_discover_title,
         descriptionResId = R.string.onboarding_discover_desc,
-        imageRes = R.drawable.ic_launcher_background
+        imageRes = R.drawable.onboarding_third
     )
 )
 
@@ -93,13 +98,10 @@ fun OnBoardingScreenContent(
     val pagerState = rememberPagerState(pageCount = { onBoardingPages.size })
     val coroutineScope = rememberCoroutineScope()
 
-    val backgroundColor = Color(0xFF1A1A2E)
-    val accentColor = Color(0xFF7C3AED) // Purple accent
-
     Box(
         modifier = modifier
             .fillMaxSize()
-            .background(backgroundColor)
+            .background(BackgroundColor)
     ) {
         // Pager
         HorizontalPager(
@@ -108,7 +110,7 @@ fun OnBoardingScreenContent(
         ) { page ->
             OnBoardingPageContent(
                 page = onBoardingPages[page],
-                backgroundColor = backgroundColor
+                backgroundColor = BackgroundColor
             )
         }
 
@@ -128,7 +130,7 @@ fun OnBoardingScreenContent(
                 repeat(onBoardingPages.size) { index ->
                     val isSelected = pagerState.currentPage == index
                     val color by animateColorAsState(
-                        targetValue = if (isSelected) accentColor else Color.Gray.copy(alpha = 0.5f),
+                        targetValue = if (isSelected) PurpleAccent else Color.Gray.copy(alpha = 0.5f),
                         label = "indicator_color"
                     )
 
@@ -197,12 +199,24 @@ fun OnBoardingPageContent(
     ) {
         Spacer(modifier = Modifier.height(80.dp))
 
+        page.welcomeTitleResId?.let { titleRes ->
+            Text(
+                text = stringResource(titleRes),
+                color = Color.White,
+                fontSize = 32.sp,
+                fontWeight = FontWeight.Bold,
+                textAlign = TextAlign.Center,
+                lineHeight = 40.sp
+            )
+            Spacer(modifier = Modifier.height(16.dp))
+        }
+
         // Title (if exists)
         page.titleResId?.let { titleRes ->
             Text(
                 text = stringResource(titleRes),
                 color = Color.White,
-                fontSize = 28.sp,
+                fontSize = 24.sp,
                 fontWeight = FontWeight.Bold,
                 textAlign = TextAlign.Center
             )
