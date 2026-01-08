@@ -1,6 +1,5 @@
 package com.hazalakkaya.eventfriend.feature.profile
 
-import androidx.compose.foundation.R
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -29,6 +28,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import com.hazalakkaya.eventfriend.R
 import com.hazalakkaya.eventfriend.core.ui.theme.ThemeMode
 import com.hazalakkaya.eventfriend.core.util.LogComposableLifecycle
 
