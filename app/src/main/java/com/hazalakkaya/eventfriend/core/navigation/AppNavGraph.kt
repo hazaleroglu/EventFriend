@@ -5,6 +5,8 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.composable
+import com.hazalakkaya.eventfriend.feature.forgotpassword.ForgotPasswordScreen
+import com.hazalakkaya.eventfriend.feature.forgotpassword.ForgotPasswordViewModel
 import com.hazalakkaya.eventfriend.feature.home.HomeScreen
 import com.hazalakkaya.eventfriend.feature.login.LoginScreen
 import com.hazalakkaya.eventfriend.feature.login.LoginViewModel
@@ -38,22 +40,21 @@ fun NavGraphBuilder.appNavGraph(
                 }
             },
             onBackClick = { navController.popBackStack() },
-            onNavigateToRegister = { navController.navigate(AppDestinations.Register) }
+            onNavigateToRegister = { navController.navigate(AppDestinations.Register) },
+            onNavigateToForgotPassword = { navController.navigate(AppDestinations.ForgotPassword) }
         )
     }
 
     // FORGOT PASSWORD
     composable<AppDestinations.ForgotPassword> {
-        val vm: LoginViewModel = hiltViewModel()
-        LoginScreen(
-            viewModel = vm,
-            onLoginSuccess = {
+        val vm: ForgotPasswordViewModel = hiltViewModel()
+        ForgotPasswordScreen(
+            onResetSuccess = {
                 navController.navigate(AppDestinations.Login) {
-                    popUpTo(AppDestinations.Login) { inclusive = true }
+                    popUpTo(AppDestinations.ForgotPassword) { inclusive = true }
                 }
             },
-            onBackClick = { navController.popBackStack() },
-            onNavigateToRegister = { navController.navigate(AppDestinations.Register) }
+            onBackClick = { navController.popBackStack() }
         )
     }
 
@@ -67,7 +68,12 @@ fun NavGraphBuilder.appNavGraph(
                     popUpTo(AppDestinations.Login) { inclusive = true }
                 }
             },
-            onBackClick = { navController.popBackStack() }
+            onBackClick = { navController.popBackStack() },
+            onNavigateToLogin = {
+                navController.navigate(AppDestinations.Login) {
+                    popUpTo(AppDestinations.Register) { inclusive = true }
+                }
+            }
         )
     }
 

@@ -39,4 +39,23 @@
     <string name="login_forgot_password">Şifremi unuttum</string>
     <string name="login_no_account">Hesabın yok mu?</string>
     <string name="login_register">Kayıt ol</string>
+
+    <!-- Forgot Password -->
+    <string name="forgot_password_title">Şifreni mi unuttun?</string>
+    <string name="forgot_password_desc">Endişelenme! E-posta adresini gir, sana şifre sıfırlama bağlantısı gönderelim.</string>
+    <string name="forgot_password_email">E-posta adresi</string>
+    <string name="forgot_password_reset">Şifreyi Sıfırla</string>
+    <string name="forgot_password_back_to_login">Giriş ekranına dön</string>
+    <string name="btn_back">Geri</string>
+
+    <!-- Register -->
+    <string name="register_title">Hesap Oluştur</string>
+    <string name="register_full_name">Ad Soyad</string>
+    <string name="register_email">E-posta adresi</string>
+    <string name="register_username">Kullanıcı adı</string>
+    <string name="register_password">Şifre</string>
+    <string name="register_confirm_password">Şifre tekrar</string>
+    <string name="register_button">Kayıt Ol</string>
+    <string name="register_have_account">Zaten hesabın var mı?</string>
+    <string name="register_login">Giriş yap</string>
 </resources>

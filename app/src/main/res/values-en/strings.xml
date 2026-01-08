@@ -40,4 +40,23 @@
     <string name="login_forgot_password">Forgot password</string>
     <string name="login_no_account">Don\'t have an account</string>
     <string name="login_register">Register</string>
+
+    <!-- Forgot Password -->
+    <string name="forgot_password_title">Forgot your password?</string>
+    <string name="forgot_password_desc">Don\'t worry! Enter your email address and we\'ll send you a password reset link.</string>
+    <string name="forgot_password_email">Email address</string>
+    <string name="forgot_password_reset">Reset Password</string>
+    <string name="forgot_password_back_to_login">Back to login</string>
+    <string name="btn_back">Back</string>
+
+    <!-- Register -->
+    <string name="register_title">Create Account</string>
+    <string name="register_full_name">Full Name</string>
+    <string name="register_email">Email address</string>
+    <string name="register_username">Username</string>
+    <string name="register_password">Password</string>
+    <string name="register_confirm_password">Confirm password</string>
+    <string name="register_button">Register</string>
+    <string name="register_have_account">Already have an account?</string>
+    <string name="register_login">Login</string>
 </resources>

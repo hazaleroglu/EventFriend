@@ -65,13 +65,14 @@ fun LoginScreen(
     onLoginSuccess: () -> Unit,
     onBackClick: () -> Unit,
     onNavigateToRegister: () -> Unit,
+    onNavigateToForgotPassword: () -> Unit = {},
     viewModel: LoginViewModel = hiltViewModel()
 ) {
     LogComposableLifecycle("LoginScreen")
 
     LoginScreenContent(
         onLoginClick = onLoginSuccess,
-        onForgotPasswordClick = { /* TODO */ },
+        onForgotPasswordClick = onNavigateToForgotPassword,
         onRegisterClick = onNavigateToRegister
     )
 }
