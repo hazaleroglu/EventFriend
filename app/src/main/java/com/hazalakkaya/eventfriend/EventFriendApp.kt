@@ -12,7 +12,6 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.hazalakkaya.eventfriend.core.navigation.AppDestinations
 import com.hazalakkaya.eventfriend.core.navigation.appNavGraph
-import com.hazalakkaya.eventfriend.core.navigation.homeNavGraph
 import com.hazalakkaya.eventfriend.feature.onboarding.OnBoardingScreen
 
 @Composable
@@ -40,7 +39,6 @@ fun <T : Any> EventFriendApp(
                 )
             }
             appNavGraph(navController = navController)
-            homeNavGraph(navController = navController)
         }
     }
 }

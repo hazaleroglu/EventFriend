@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- App Name -->
+    <string name="app_name">EventFriend</string>
+
+    <!-- Bottom Navigation -->
+    <string name="nav_feed">Feed</string>
+    <string name="nav_search">Search</string>
+    <string name="nav_create">Create</string>
+    <string name="nav_notifications">Notifications</string>
+    <string name="nav_profile">Profile</string>
+
+    <!-- OnBoarding -->
+    <string name="onboarding_title">Welcome to EventFriend!</string>
+    <string name="onboarding_welcome_title">Discover Events Near You</string>
+    <string name="onboarding_welcome_desc">From concerts to sports, \discover events that match your interests \and join the ones you love</string>
+    <string name="onboarding_plan_title">Create Events, Invite Friends</string>
+    <string name="onboarding_plan_desc">Plan your own events, \invite your friends, \and enjoy time together</string>
+    <string name="onboarding_discover_title">Create Unforgettable Memories</string>
+    <string name="onboarding_discover_desc">Meet new people, \share moments, \and bring your social life to life</string>
+
+    <!-- Buttons -->
+    <string name="btn_next">Next</string>
+    <string name="btn_get_started">Get Started</string>
+
+    <!-- Profile -->
+    <string name="profile_title">Profile</string>
+
+    <!-- Theme -->
+    <string name="theme_section_title">Theme</string>
+    <string name="theme_system">System</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+</resources>

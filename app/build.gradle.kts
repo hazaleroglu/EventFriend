@@ -113,4 +113,6 @@ dependencies {
     //Data Store
     implementation(libs.datastore)
 
+    // Timber Logging
+    implementation(libs.timber)
 }

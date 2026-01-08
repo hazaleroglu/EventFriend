@@ -12,12 +12,14 @@ import androidx.compose.ui.window.Dialog
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import com.hazalakkaya.eventfriend.core.navigation.AppDestinations
 import com.hazalakkaya.eventfriend.core.ui.theme.EventFriendTheme
+import com.hazalakkaya.eventfriend.core.ui.theme.ThemeViewModel
 import com.hazalakkaya.eventfriend.feature.splash.SplashViewModel
 import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint
 class EventFriendActivity : ComponentActivity() {
     private val splashViewModel: SplashViewModel by viewModels()
+    private val themeViewModel: ThemeViewModel by viewModels()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         val splashScreen = installSplashScreen()
@@ -27,7 +29,8 @@ class EventFriendActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
-            EventFriendTheme {
+            val themeMode by themeViewModel.themeMode.collectAsState()
+            EventFriendTheme(themeMode = themeMode) {
                 EventFriendContent (
                     splashViewModel = splashViewModel,
                     onAppReady = { destination ->

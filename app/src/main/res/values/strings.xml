@@ -1,3 +1,33 @@
 <resources>
+    <!-- App Name -->
     <string name="app_name">EventFriend</string>
+
+    <!-- Bottom Navigation -->
+    <string name="nav_feed">Akış</string>
+    <string name="nav_search">Ara</string>
+    <string name="nav_create">Oluştur</string>
+    <string name="nav_notifications">Bildirimler</string>
+    <string name="nav_profile">Profil</string>
+
+    <!-- OnBoarding -->
+    <string name="onboarding_title">EventFriend\'e Hoş Geldiniz!</string>
+    <string name="onboarding_welcome_title">Yakınındaki Etkinlikleri Keşfet</string>
+    <string name="onboarding_welcome_desc">Konserlerden spora, \ilgi alanına uygun etkinlikleri \keşfet ve dilediğine katıl</string>
+    <string name="onboarding_plan_title">Etkinlik Oluştur ve Davet Et</string>
+    <string name="onboarding_plan_desc">Kendi etkinliğini planla, \arkadaşlarını davet et \ve birlikte zaman geçir</string>
+    <string name="onboarding_discover_title">Unutulmaz Anılar Biriktir</string>
+    <string name="onboarding_discover_desc">Yeni insanlarla tanış, \anılarını paylaş \ve sosyal hayatını canlandır</string>
+
+    <!-- Buttons -->
+    <string name="btn_next">İleri</string>
+    <string name="btn_get_started">Hadi Başlayalım!</string>
+
+    <!-- Profile -->
+    <string name="profile_title">Profil</string>
+
+    <!-- Theme -->
+    <string name="theme_section_title">Tema</string>
+    <string name="theme_system">Sistem</string>
+    <string name="theme_light">Açık</string>
+    <string name="theme_dark">Koyu</string>
 </resources>

@@ -3,6 +3,10 @@ package com.hazalakkaya.eventfriend.core.navigation
 import kotlinx.serialization.Serializable
 sealed interface AppDestinations {
 
+    // Auth flow için parent graph
+    @Serializable
+    data object AuthGraph : AppDestinations
+
     @Serializable
     data object Register : AppDestinations
 

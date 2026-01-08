@@ -18,7 +18,7 @@ fun NavGraphBuilder.appNavGraph(
     modifier: Modifier = Modifier
 ) {
 
-    navigation<AppDestinations.Login>(startDestination = AppDestinations.Login) {
+    navigation<AppDestinations.AuthGraph>(startDestination = AppDestinations.Login) {
 
         // ONBOARDING
         composable<AppDestinations.OnBoarding> {

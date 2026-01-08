@@ -1,8 +1,6 @@
 package com.hazalakkaya.eventfriend.feature.home
 
-import android.graphics.drawable.Icon
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Home
+import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Icon
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
@@ -10,47 +8,79 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import androidx.navigation.NavDestination.Companion.hasRoute
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import com.hazalakkaya.eventfriend.core.navigation.HomeBottomNavItems
 import com.hazalakkaya.eventfriend.core.navigation.HomeDestinations
+import com.hazalakkaya.eventfriend.core.util.LogComposableLifecycle
+import com.hazalakkaya.eventfriend.feature.event.EventCreateScreen
+import com.hazalakkaya.eventfriend.feature.feed.FeedScreen
+import com.hazalakkaya.eventfriend.feature.notification.NotificationScreen
+import com.hazalakkaya.eventfriend.feature.profile.ProfileScreen
+import com.hazalakkaya.eventfriend.feature.search.SearchScreen
 
 @Composable
 fun HomeScreen() {
-
+    LogComposableLifecycle("HomeScreen")
     val homeNavController = rememberNavController()
-    val items = HomeDestinations.items
+    val items = HomeBottomNavItems.items
 
     Scaffold(
         bottomBar = {
             NavigationBar {
                 val navBackStackEntry by homeNavController.currentBackStackEntryAsState()
-                val currentRoute = navBackStackEntry?.destination?.route
+                val currentDestination = navBackStackEntry?.destination
 
-                items.forEach { dest ->
+                items.forEach { item ->
+                    val label = stringResource(item.labelResId)
                     NavigationBarItem(
-                        selected = currentRoute == dest.route,
+                        selected = currentDestination?.hasRoute(item.destination::class) == true,
                         onClick = {
-                            if (currentRoute != dest.route) {
-                                homeNavController.navigate(dest.route) {
-                                    popUpTo(homeNavController.graph.startDestinationId) {
-                                        saveState = true
-                                    }
-                                    launchSingleTop = true
-                                    restoreState = true
+                            homeNavController.navigate(item.destination) {
+                                popUpTo(homeNavController.graph.startDestinationId) {
+                                    saveState = true
                                 }
+                                launchSingleTop = true
+                                restoreState = true
                             }
                         },
                         icon = {
                             Icon(
-                                Icons.Default.Home, ""
+                                imageVector = item.icon,
+                                contentDescription = label
                             )
                         },
-                        label = { Text(dest.label) }
+                        label = { Text(label) }
                     )
                 }
             }
         }
     ) { innerPadding ->
-
+        NavHost(
+            navController = homeNavController,
+            startDestination = HomeDestinations.Feed,
+            modifier = Modifier.padding(innerPadding)
+        ) {
+            composable<HomeDestinations.Feed> {
+                FeedScreen()
+            }
+            composable<HomeDestinations.Search> {
+                SearchScreen()
+            }
+            composable<HomeDestinations.CreateEvent> {
+                EventCreateScreen()
+            }
+            composable<HomeDestinations.Notifications> {
+                NotificationScreen()
+            }
+            composable<HomeDestinations.Profile> {
+                ProfileScreen()
+            }
+        }
     }
 }

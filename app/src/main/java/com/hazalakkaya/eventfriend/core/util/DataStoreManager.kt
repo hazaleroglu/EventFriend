@@ -7,6 +7,7 @@ import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
+import com.hazalakkaya.eventfriend.core.ui.theme.ThemeMode
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.firstOrNull
@@ -23,7 +24,7 @@ class DataStoreManager @Inject constructor(
         private val rememberedEmailKey = stringPreferencesKey("rememberedEmail")
         private val rememberedPasswordKey = stringPreferencesKey("rememberedPassword")
         private val rememberMeCheckboxKey = booleanPreferencesKey("rememberMeCheckbox")
-        private val darkThemeKey = booleanPreferencesKey("darkThemeKey")
+        private val themeModeKey = stringPreferencesKey("themeModeKey")
     }
 
     fun shouldOnBoardingVisible() = context.dataStore.data.map { preferences ->
@@ -82,13 +83,19 @@ class DataStoreManager @Inject constructor(
         }
     }
 
-    suspend fun setDarkThemeEnabled(isEnable: Boolean) {
+    // Theme Mode
+    suspend fun setThemeMode(themeMode: ThemeMode) {
         context.dataStore.edit { preferences ->
-            preferences[darkThemeKey] = isEnable
+            preferences[themeModeKey] = themeMode.name
         }
     }
 
-    fun getDarkThemeEnabled() = context.dataStore.data.map { preferences ->
-        preferences[darkThemeKey] ?: false
+    fun getThemeMode() = context.dataStore.data.map { preferences ->
+        val themeName = preferences[themeModeKey] ?: ThemeMode.SYSTEM.name
+        try {
+            ThemeMode.valueOf(themeName)
+        } catch (e: IllegalArgumentException) {
+            ThemeMode.SYSTEM
+        }
     }
 }

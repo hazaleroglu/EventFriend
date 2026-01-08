@@ -14,24 +14,23 @@ fun NavGraphBuilder.homeNavGraph(
     navController: NavHostController
 ) {
     navigation<AppDestinations.Home>(startDestination = HomeDestinations.Feed) {
-        composable(HomeDestinations.Feed.route) {
+        composable<HomeDestinations.Feed> {
             FeedScreen()
         }
 
-        composable(HomeDestinations.Search.route) {
+        composable<HomeDestinations.Search> {
             SearchScreen()
         }
 
-        composable(HomeDestinations.CreateEvent.route) {
+        composable<HomeDestinations.CreateEvent> {
             EventCreateScreen()
         }
 
-        composable(HomeDestinations.Notifications.route) {
-
+        composable<HomeDestinations.Notifications> {
             NotificationScreen()
         }
 
-        composable(HomeDestinations.Profile.route) {
+        composable<HomeDestinations.Profile> {
             ProfileScreen()
         }
     }
