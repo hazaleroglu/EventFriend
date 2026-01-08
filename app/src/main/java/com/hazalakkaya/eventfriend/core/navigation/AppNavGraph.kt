@@ -12,67 +12,63 @@ import com.hazalakkaya.eventfriend.feature.login.LoginViewModel
 import com.hazalakkaya.eventfriend.feature.onboarding.OnBoardingScreen
 import com.hazalakkaya.eventfriend.feature.register.RegisterScreen
 import com.hazalakkaya.eventfriend.feature.register.RegisterViewModel
-import com.hazalakkaya.eventfriend.feature.splash.SplashScreen
-import com.hazalakkaya.eventfriend.feature.splash.SplashViewModel
 
 fun NavGraphBuilder.appNavGraph(
     navController: NavHostController,
     modifier: Modifier = Modifier
 ) {
-    navigation<AppDestinations.Splash>(startDestination = AppDestinations.Splash) {
 
-        // SPLASH
-        composable(AppDestinations.Splash.route) {
-            val vm: SplashViewModel = hiltViewModel()
-            SplashScreen(
-                viewModel = vm,
-                onNavigateToHome = {
-                    navController.navigate(AppDestinations.Home.route) {
-                        popUpTo(AppDestinations.Splash.route) { inclusive = true }
-                    }
-                },
-                onNavigateToWelcome = {
-                    navController.navigate(AppDestinations.OnBoarding.route) {
-                        popUpTo(AppDestinations.Splash.route) { inclusive = true }
-                    }
-                }
-            )
-        }
+    navigation<AppDestinations.Login>(startDestination = AppDestinations.Login) {
 
         // ONBOARDING
-        composable(AppDestinations.OnBoarding.route) {
+        composable<AppDestinations.OnBoarding> {
             OnBoardingScreen(
                 onComplete = {
-                    navController.navigate(AppDestinations.Login.route) {
-                        popUpTo(AppDestinations.OnBoarding.route) { inclusive = true }
+                    navController.navigate(AppDestinations.Login) {
+                        popUpTo(AppDestinations.OnBoarding) { inclusive = true }
                     }
                 }
             )
         }
 
         // LOGIN
-        composable(AppDestinations.Login.route) {
+        composable<AppDestinations.Login> {
             val vm: LoginViewModel = hiltViewModel()
             LoginScreen(
                 viewModel = vm,
                 onLoginSuccess = {
-                    navController.navigate(AppDestinations.Home.route) {
-                        popUpTo(AppDestinations.Login.route) { inclusive = true }
+                    navController.navigate(AppDestinations.Home) {
+                        popUpTo(AppDestinations.Home) { inclusive = true }
                     }
                 },
                 onBackClick = { navController.popBackStack() },
-                onNavigateToRegister = { navController.navigate(AppDestinations.Register.route) }
+                onNavigateToRegister = { navController.navigate(AppDestinations.Register) }
+            )
+        }
+
+        // FORGOT PASSWORD
+        composable<AppDestinations.ForgotPassword> {
+            val vm: LoginViewModel = hiltViewModel()
+            LoginScreen(
+                viewModel = vm,
+                onLoginSuccess = {
+                    navController.navigate(AppDestinations.Login) {
+                        popUpTo(AppDestinations.Login) { inclusive = true }
+                    }
+                },
+                onBackClick = { navController.popBackStack() },
+                onNavigateToRegister = { navController.navigate(AppDestinations.Register) }
             )
         }
 
         // REGISTER
-        composable(AppDestinations.Register.route) {
+        composable<AppDestinations.Register> {
             val vm: RegisterViewModel = hiltViewModel()
             RegisterScreen(
                 viewModel = vm,
                 onRegisterSuccess = {
-                    navController.navigate(AppDestinations.Home.route) {
-                        popUpTo(AppDestinations.Login.route) { inclusive = true }
+                    navController.navigate(AppDestinations.Home) {
+                        popUpTo(AppDestinations.Login) { inclusive = true }
                     }
                 },
                 onBackClick = { navController.popBackStack() }
@@ -80,7 +76,7 @@ fun NavGraphBuilder.appNavGraph(
         }
 
         // HOME → içinde bottom bar + HomeNavGraph
-        composable(AppDestinations.Home.route) {
+        composable<AppDestinations.Home> {
             HomeScreen()
         }
     }

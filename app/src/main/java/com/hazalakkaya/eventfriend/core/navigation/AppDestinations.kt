@@ -1,35 +1,21 @@
 package com.hazalakkaya.eventfriend.core.navigation
 
 import kotlinx.serialization.Serializable
-sealed class AppDestinations(val route: String) {
+sealed interface AppDestinations {
 
     @Serializable
-    data object Splash : AppDestinations(
-        route = "splash"
-    )
+    data object Register : AppDestinations
 
     @Serializable
-    data object Register : AppDestinations(
-        route = "feed"
-    )
+    data object Login : AppDestinations
 
     @Serializable
-    data object Login : AppDestinations(
-        route = "login"
-    )
+    data object ForgotPassword : AppDestinations
 
     @Serializable
-    data object ForgotPassword : AppDestinations(
-        route = "forgotPassword"
-    )
-
-    @Serializable
-    data object OnBoarding : AppDestinations(
-        route = "onboarding"
-    )
+    data object OnBoarding : AppDestinations
 
     // Ana container (içinde bottom bar + HomeNavGraph olacak)
-    data object Home : AppDestinations(
-        route = "home"
-    )
+    @Serializable
+    data object Home : AppDestinations
 }

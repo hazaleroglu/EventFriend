@@ -8,4 +8,5 @@ plugins {
     alias(libs.plugins.kotlin.parcelize) apply false
     alias(libs.plugins.gms) apply false
     alias(libs.plugins.room) apply false
+    alias(libs.plugins.kotlinx.serialization).apply(false)
 }

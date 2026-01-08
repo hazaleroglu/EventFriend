@@ -13,7 +13,7 @@ import com.hazalakkaya.eventfriend.feature.search.SearchScreen
 fun NavGraphBuilder.homeNavGraph(
     navController: NavHostController
 ) {
-    navigation<AppDestinations.Home>(startDestination = AppDestinations.Login) {
+    navigation<AppDestinations.Home>(startDestination = HomeDestinations.Feed) {
         composable(HomeDestinations.Feed.route) {
             FeedScreen()
         }
