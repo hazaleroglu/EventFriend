@@ -34,7 +34,7 @@
     <string name="theme_dark">Dark</string>
 
     <!-- Login -->
-    <string name="login_username">Username</string>
+    <string name="login_username">Email or username</string>
     <string name="login_password">Password</string>
     <string name="login_remember_me">Remember me</string>
     <string name="login_forgot_password">Forgot password</string>

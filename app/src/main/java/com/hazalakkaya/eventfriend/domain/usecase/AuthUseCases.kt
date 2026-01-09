@@ -30,10 +30,10 @@ class RegisterUseCase @Inject constructor(
 class LoginUseCase @Inject constructor(
     private val authRepository: AuthRepository
 ) {
-    suspend operator fun invoke(email: String, password: String): Result<AuthResult> {
-        if (email.isBlank()) return Result.failure(IllegalArgumentException("Email is required"))
-        if (password.isBlank()) return Result.failure(IllegalArgumentException("Password is required"))
-        return authRepository.login(email, password)
+    suspend operator fun invoke(identifier: String, password: String): Result<AuthResult> {
+        if (identifier.isBlank()) return Result.failure(IllegalArgumentException("E-posta veya kullanıcı adı gerekli"))
+        if (password.isBlank()) return Result.failure(IllegalArgumentException("Şifre gerekli"))
+        return authRepository.login(identifier, password)
     }
 }
 

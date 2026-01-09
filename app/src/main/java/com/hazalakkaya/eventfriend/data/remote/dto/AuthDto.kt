@@ -12,13 +12,14 @@ data class RegisterRequestDto(
 )
 
 data class LoginRequestDto(
-    val email: String,
+    val identifier: String,
     val password: String
 )
 
 data class AuthResponseDto(
     val user: UserResponseDto,
     val accessToken: String,
+    val refreshToken: String?,
     val tokenType: String,
     val expiresIn: Long
 )

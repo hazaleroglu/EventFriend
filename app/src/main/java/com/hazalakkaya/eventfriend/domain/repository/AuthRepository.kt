@@ -14,7 +14,7 @@ interface AuthRepository {
         interests: List<String>? = null
     ): Result<AuthResult>
 
-    suspend fun login(email: String, password: String): Result<AuthResult>
+    suspend fun login(identifier: String, password: String): Result<AuthResult>
     suspend fun refreshToken(): Result<String>
     suspend fun logout(): Result<Unit>
     suspend fun forgotPassword(email: String): Result<Unit>

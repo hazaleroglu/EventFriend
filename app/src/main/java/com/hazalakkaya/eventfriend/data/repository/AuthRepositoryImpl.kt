@@ -43,12 +43,13 @@ class AuthRepositoryImpl @Inject constructor(
             tokenManager.saveTokens(authResult.accessToken, authResult.refreshToken, authResult.user.id)
             authResult
         } else {
-            throw Exception(body?.message ?: "Registration failed")
+            val errorMessage = body?.message ?: parseErrorMessage(response.errorBody()?.string()) ?: "Registration failed"
+            throw Exception(errorMessage)
         }
     }
 
-    override suspend fun login(email: String, password: String): Result<AuthResult> = safeApiCall {
-        val request = LoginRequestDto(email, password)
+    override suspend fun login(identifier: String, password: String): Result<AuthResult> = safeApiCall {
+        val request = LoginRequestDto(identifier, password)
         val response = api.login(request)
         val body = response.body()
 
@@ -57,7 +58,19 @@ class AuthRepositoryImpl @Inject constructor(
             tokenManager.saveTokens(authResult.accessToken, authResult.refreshToken, authResult.user.id)
             authResult
         } else {
-            throw Exception(body?.message ?: "Login failed")
+            val errorMessage = body?.message ?: parseErrorMessage(response.errorBody()?.string()) ?: "Login failed"
+            throw Exception(errorMessage)
+        }
+    }
+
+    private fun parseErrorMessage(errorBody: String?): String? {
+        if (errorBody.isNullOrBlank()) return null
+        return try {
+            // Backend error format: {"status":401,"error":"...","message":"...","timestamp":"...","path":"..."}
+            val regex = """"message"\s*:\s*"([^"]+)"""".toRegex()
+            regex.find(errorBody)?.groupValues?.getOrNull(1)
+        } catch (e: Exception) {
+            null
         }
     }
 
@@ -72,7 +85,8 @@ class AuthRepositoryImpl @Inject constructor(
             tokenManager.updateAccessToken(newAccessToken)
             newAccessToken
         } else {
-            throw Exception(body?.message ?: "Token refresh failed")
+            val errorMessage = body?.message ?: parseErrorMessage(response.errorBody()?.string()) ?: "Token refresh failed"
+            throw Exception(errorMessage)
         }
     }
 
@@ -97,7 +111,8 @@ class AuthRepositoryImpl @Inject constructor(
         if (response.isSuccessful && body?.success == true) {
             Unit
         } else {
-            throw Exception(body?.message ?: "Şifre sıfırlama isteği başarısız")
+            val errorMessage = body?.message ?: parseErrorMessage(response.errorBody()?.string()) ?: "Şifre sıfırlama isteği başarısız"
+            throw Exception(errorMessage)
         }
     }
 }

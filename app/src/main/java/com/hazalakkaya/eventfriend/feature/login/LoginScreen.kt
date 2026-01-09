@@ -47,13 +47,10 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.SpanStyle
-import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
-import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -174,7 +171,7 @@ fun LoginScreenContent(
                 modifier = Modifier.fillMaxWidth(),
                 singleLine = true,
                 enabled = !isLoading,
-                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email),
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Text),
                 colors = OutlinedTextFieldDefaults.colors(
                     focusedBorderColor = PurpleAccent,
                     unfocusedBorderColor = TextFieldBorder,
@@ -282,7 +279,10 @@ fun LoginScreenContent(
                         .background(
                             brush = Brush.horizontalGradient(
                                 colors = if (isLoading) {
-                                    listOf(PurpleAccent.copy(alpha = 0.5f), PurpleLight.copy(alpha = 0.5f))
+                                    listOf(
+                                        PurpleAccent.copy(alpha = 0.5f),
+                                        PurpleLight.copy(alpha = 0.5f)
+                                    )
                                 } else {
                                     listOf(PurpleAccent, PurpleLight)
                                 }

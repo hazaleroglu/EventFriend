@@ -39,7 +39,7 @@ fun PublicUserResponseDto.toDomain(): PublicUser = PublicUser(
 )
 
 // ==================== Auth Mappers ====================
-fun AuthResponseDto.toDomain(refreshToken: String? = null): AuthResult = AuthResult(
+fun AuthResponseDto.toDomain(): AuthResult = AuthResult(
     user = user.toDomain(),
     accessToken = accessToken,
     refreshToken = refreshToken,

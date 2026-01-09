@@ -47,7 +47,7 @@ fun HomeScreen() {
                     val label = stringResource(item.labelResId)
                     NavigationBarItem(
                         colors = NavigationBarItemColors(
-                            selectedIconColor = PurpleAccent.copy(alpha = 0.5f),
+                            selectedIconColor = Color.White,
                             selectedTextColor = PurpleAccent.copy(alpha = 0.5f),
                             selectedIndicatorColor = PurpleAccent.copy(alpha = 0.5f),
                             unselectedIconColor = Color.White,

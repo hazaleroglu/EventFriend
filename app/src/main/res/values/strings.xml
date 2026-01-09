@@ -33,7 +33,7 @@
     <string name="theme_dark">Koyu</string>
 
     <!-- Login -->
-    <string name="login_username">Kullanıcı adı</string>
+    <string name="login_username">E-posta veya kullanıcı adı</string>
     <string name="login_password">Şifre</string>
     <string name="login_remember_me">Beni hatırla</string>
     <string name="login_forgot_password">Şifremi unuttum</string>
