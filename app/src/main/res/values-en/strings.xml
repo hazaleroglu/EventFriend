@@ -26,6 +26,10 @@
 
     <!-- Profile -->
     <string name="profile_title">Profile</string>
+    <string name="profile_tab_created">Created</string>
+    <string name="profile_tab_joined">Joined</string>
+    <string name="profile_settings">Settings</string>
+    <string name="profile_theme_selection">Theme</string>
 
     <!-- Theme -->
     <string name="theme_section_title">Theme</string>
@@ -59,4 +63,17 @@
     <string name="register_button">Register</string>
     <string name="register_have_account">Already have an account?</string>
     <string name="register_login">Login</string>
+    <string name="register_interests_title">Select Your Interests</string>
+    <string name="register_interests_subtitle">We\'ll personalize your feed</string>
+    <string name="register_interests_counter">%1$d / %2$d selected</string>
+    <string name="register_interests_error">Please select at least %1$d interests</string>
+    <string name="interest_category_sportive">Sportive</string>
+    <string name="interest_category_social">Social</string>
+
+
+    <!-- Interests Selection Screen -->
+    <string name="interests_screen_title">Select Your Interests</string>
+    <string name="interests_screen_subtitle">Select at least 3 interests so we can recommend personalized events</string>
+    <string name="interests_screen_continue">Continue</string>
+
 </resources>

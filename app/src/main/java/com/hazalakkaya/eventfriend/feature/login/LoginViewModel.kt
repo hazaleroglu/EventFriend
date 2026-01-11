@@ -2,6 +2,7 @@ package com.hazalakkaya.eventfriend.feature.login
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.hazalakkaya.eventfriend.core.util.DataStoreManager
 import com.hazalakkaya.eventfriend.domain.usecase.LoginUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -13,11 +14,33 @@ import javax.inject.Inject
 
 @HiltViewModel
 class LoginViewModel @Inject constructor(
-    private val loginUseCase: LoginUseCase
+    private val loginUseCase: LoginUseCase,
+    private val dataStoreManager: DataStoreManager
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(LoginUiState())
     val uiState: StateFlow<LoginUiState> = _uiState.asStateFlow()
+
+    init {
+        loadSavedCredentials()
+    }
+
+    private fun loadSavedCredentials() {
+        viewModelScope.launch {
+            val isRememberMeChecked = dataStoreManager.getRememberMeCheckboxStatus()
+            if (isRememberMeChecked) {
+                val savedEmail = dataStoreManager.getRememberedEmail()
+                val savedPassword = dataStoreManager.getRememberedPassword()
+                _uiState.update {
+                    it.copy(
+                        email = savedEmail ?: "",
+                        password = savedPassword ?: "",
+                        rememberMe = true
+                    )
+                }
+            }
+        }
+    }
 
     fun updateEmail(email: String) {
         _uiState.update { it.copy(email = email, error = null) }
@@ -48,6 +71,17 @@ class LoginViewModel @Inject constructor(
 
             loginUseCase(currentState.email, currentState.password)
                 .onSuccess {
+                    // Save credentials if remember me is checked
+                    if (currentState.rememberMe) {
+                        dataStoreManager.saveRememberMeCheckboxStatus(true)
+                        dataStoreManager.saveRememberedEmail(currentState.email)
+                        dataStoreManager.saveRememberedPassword(currentState.password)
+                    } else {
+                        // Clear saved credentials if remember me is unchecked
+                        dataStoreManager.saveRememberMeCheckboxStatus(false)
+                        dataStoreManager.clearRememberedEmail()
+                        dataStoreManager.clearRememberedPassword()
+                    }
                     _uiState.update { it.copy(isLoading = false, isSuccess = true) }
                 }
                 .onFailure { exception ->

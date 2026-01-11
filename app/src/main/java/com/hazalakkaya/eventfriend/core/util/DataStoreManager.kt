@@ -25,6 +25,7 @@ class DataStoreManager @Inject constructor(
         private val rememberedPasswordKey = stringPreferencesKey("rememberedPassword")
         private val rememberMeCheckboxKey = booleanPreferencesKey("rememberMeCheckbox")
         private val themeModeKey = stringPreferencesKey("themeModeKey")
+        private val hasSelectedInterestsKey = booleanPreferencesKey("hasSelectedInterests")
     }
 
     fun shouldOnBoardingVisible() = context.dataStore.data.map { preferences ->
@@ -98,4 +99,15 @@ class DataStoreManager @Inject constructor(
             ThemeMode.SYSTEM
         }
     }
+
+    // Has Selected Interests
+    suspend fun setHasSelectedInterests(hasSelected: Boolean) {
+        context.dataStore.edit { preferences ->
+            preferences[hasSelectedInterestsKey] = hasSelected
+        }
+    }
+
+    suspend fun hasSelectedInterests(): Boolean = context.dataStore.data.map { preferences ->
+        preferences[hasSelectedInterestsKey] ?: false
+    }.first()
 }

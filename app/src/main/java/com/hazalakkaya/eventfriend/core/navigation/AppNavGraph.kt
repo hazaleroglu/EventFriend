@@ -8,6 +8,8 @@ import androidx.navigation.compose.composable
 import com.hazalakkaya.eventfriend.feature.forgotpassword.ForgotPasswordScreen
 import com.hazalakkaya.eventfriend.feature.forgotpassword.ForgotPasswordViewModel
 import com.hazalakkaya.eventfriend.feature.home.HomeScreen
+import com.hazalakkaya.eventfriend.feature.interests.InterestsSelectionScreen
+import com.hazalakkaya.eventfriend.feature.interests.InterestsSelectionViewModel
 import com.hazalakkaya.eventfriend.feature.login.LoginScreen
 import com.hazalakkaya.eventfriend.feature.login.LoginViewModel
 import com.hazalakkaya.eventfriend.feature.onboarding.OnBoardingScreen
@@ -35,7 +37,8 @@ fun NavGraphBuilder.appNavGraph(
         LoginScreen(
             viewModel = vm,
             onLoginSuccess = {
-                navController.navigate(AppDestinations.Home) {
+                // Navigate to interests if not selected, otherwise home
+                navController.navigate(AppDestinations.InterestsSelection) {
                     popUpTo(AppDestinations.Login) { inclusive = true }
                 }
             },
@@ -64,7 +67,8 @@ fun NavGraphBuilder.appNavGraph(
         RegisterScreen(
             viewModel = vm,
             onRegisterSuccess = {
-                navController.navigate(AppDestinations.Home) {
+                // After register, navigate to interests selection
+                navController.navigate(AppDestinations.InterestsSelection) {
                     popUpTo(AppDestinations.Login) { inclusive = true }
                 }
             },
@@ -72,6 +76,19 @@ fun NavGraphBuilder.appNavGraph(
             onNavigateToLogin = {
                 navController.navigate(AppDestinations.Login) {
                     popUpTo(AppDestinations.Register) { inclusive = true }
+                }
+            }
+        )
+    }
+
+    // INTERESTS SELECTION
+    composable<AppDestinations.InterestsSelection> {
+        val vm: InterestsSelectionViewModel = hiltViewModel()
+        InterestsSelectionScreen(
+            viewModel = vm,
+            onComplete = {
+                navController.navigate(AppDestinations.Home) {
+                    popUpTo(AppDestinations.InterestsSelection) { inclusive = true }
                 }
             }
         )

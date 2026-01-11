@@ -8,7 +8,8 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.stateIn
 import javax.inject.Inject
@@ -20,13 +21,19 @@ class SplashViewModel @Inject constructor(
     private val _isRooted = MutableStateFlow(false)
     val isRooted = _isRooted.asStateFlow()
 
-    val navigationDestination = storeManager.shouldOnBoardingVisible()
-        .map { onBoardingVisibility ->
-            when {
-                onBoardingVisibility -> AppDestinations.OnBoarding
-                else -> AppDestinations.Login
-            }
+    val navigationDestination = flow {
+        val shouldShowOnBoarding = storeManager.shouldOnBoardingVisible().first()
+        val isRememberMeChecked = storeManager.getRememberMeCheckboxStatus()
+        val hasSelectedInterests = storeManager.hasSelectedInterests()
+
+        val destination = when {
+            shouldShowOnBoarding -> AppDestinations.OnBoarding
+            isRememberMeChecked && hasSelectedInterests -> AppDestinations.Home
+            isRememberMeChecked && !hasSelectedInterests -> AppDestinations.InterestsSelection
+            else -> AppDestinations.Login
         }
+        emit(destination)
+    }
         .onStart {
             //_isRooted.value = JWSecurityUtil.isDeviceRooted()
         }

@@ -25,6 +25,10 @@
 
     <!-- Profile -->
     <string name="profile_title">Profil</string>
+    <string name="profile_tab_created">Oluşturulan</string>
+    <string name="profile_tab_joined">Katılınan</string>
+    <string name="profile_settings">Ayarlar</string>
+    <string name="profile_theme_selection">Tema</string>
 
     <!-- Theme -->
     <string name="theme_section_title">Tema</string>
@@ -58,4 +62,16 @@
     <string name="register_button">Kayıt Ol</string>
     <string name="register_have_account">Zaten hesabın var mı?</string>
     <string name="register_login">Giriş yap</string>
+    <string name="register_interests_title">İlgi Alanlarını Seç</string>
+    <string name="register_interests_subtitle">Akışını kişiselleştireceğiz</string>
+    <string name="register_interests_counter">%1$d / %2$d seçildi</string>
+    <string name="register_interests_error">En az %1$d ilgi alanı seçmelisin</string>
+    <string name="interest_category_sportive">Sportif</string>
+    <string name="interest_category_social">Sosyal</string>
+
+    <!-- Interests Selection Screen -->
+    <string name="interests_screen_title">İlgi Alanlarını Seç</string>
+    <string name="interests_screen_subtitle">Sana özel etkinlikler önermemiz için en az 3 ilgi alanı seç</string>
+    <string name="interests_screen_continue">Devam Et</string>
+
 </resources>

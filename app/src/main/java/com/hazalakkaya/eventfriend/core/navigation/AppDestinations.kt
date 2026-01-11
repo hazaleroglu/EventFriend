@@ -19,6 +19,9 @@ sealed interface AppDestinations {
     @Serializable
     data object OnBoarding : AppDestinations
 
+    @Serializable
+    data object InterestsSelection : AppDestinations
+
     // Ana container (içinde bottom bar + HomeNavGraph olacak)
     @Serializable
     data object Home : AppDestinations
