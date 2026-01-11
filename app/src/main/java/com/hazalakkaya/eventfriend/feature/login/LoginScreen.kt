@@ -65,7 +65,7 @@ import com.hazalakkaya.eventfriend.core.util.LogComposableLifecycle
 
 @Composable
 fun LoginScreen(
-    onLoginSuccess: () -> Unit,
+    onLoginSuccess: (Boolean) -> Unit,
     onBackClick: () -> Unit,
     onNavigateToRegister: () -> Unit,
     onNavigateToForgotPassword: () -> Unit = {},
@@ -79,7 +79,7 @@ fun LoginScreen(
     // Navigate on success
     LaunchedEffect(uiState.isSuccess) {
         if (uiState.isSuccess) {
-            onLoginSuccess()
+            onLoginSuccess(uiState.hasSelectedInterests)
             viewModel.resetState()
         }
     }

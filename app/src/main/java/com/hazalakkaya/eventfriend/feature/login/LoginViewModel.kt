@@ -82,7 +82,17 @@ class LoginViewModel @Inject constructor(
                         dataStoreManager.clearRememberedEmail()
                         dataStoreManager.clearRememberedPassword()
                     }
-                    _uiState.update { it.copy(isLoading = false, isSuccess = true) }
+
+                    // Check if user has selected interests
+                    val hasInterests = dataStoreManager.hasSelectedInterests()
+
+                    _uiState.update {
+                        it.copy(
+                            isLoading = false,
+                            isSuccess = true,
+                            hasSelectedInterests = hasInterests
+                        )
+                    }
                 }
                 .onFailure { exception ->
                     _uiState.update {
@@ -110,5 +120,6 @@ data class LoginUiState(
     val rememberMe: Boolean = false,
     val isLoading: Boolean = false,
     val isSuccess: Boolean = false,
+    val hasSelectedInterests: Boolean = false,
     val error: String? = null
 )

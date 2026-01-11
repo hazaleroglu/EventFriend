@@ -74,4 +74,21 @@
     <string name="interests_screen_subtitle">Sana özel etkinlikler önermemiz için en az 3 ilgi alanı seç</string>
     <string name="interests_screen_continue">Devam Et</string>
 
+    <!-- Create Event Screen -->
+    <string name="create_event_title">Etkinlik Oluştur</string>
+    <string name="create_event_comment">Açıklama</string>
+    <string name="create_event_comment_placeholder">Etkinlik hakkında bilgi verin...</string>
+    <string name="create_event_category">Kategori</string>
+    <string name="create_event_date">Tarih</string>
+    <string name="create_event_time">Saat</string>
+    <string name="create_event_location">Konum</string>
+    <string name="create_event_select_location">Konum seçin</string>
+    <string name="create_event_button">Oluştur</string>
+    <string name="create_event_cancel">İptal</string>
+    <string name="create_event_enter_time">Saat girin</string>
+
+    <!-- Event Success Screen -->
+    <string name="event_success_title">Etkinlik Başarıyla Oluşturuldu!</string>
+    <string name="event_success_button">Ana Sayfaya Dön</string>
+
 </resources>

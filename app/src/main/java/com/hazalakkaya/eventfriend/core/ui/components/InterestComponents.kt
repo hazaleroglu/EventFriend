@@ -1,4 +1,4 @@
-package com.hazalakkaya.eventfriend.core.ui.components
+package com.hazalakkaya.eventfriend.feature.register
 
 import android.content.res.Configuration
 import androidx.compose.animation.animateColorAsState
@@ -16,7 +16,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
@@ -42,9 +41,6 @@ import com.hazalakkaya.eventfriend.core.ui.theme.BackgroundColor
 import com.hazalakkaya.eventfriend.core.ui.theme.EventFriendTheme
 import com.hazalakkaya.eventfriend.core.ui.theme.PurpleAccent
 import com.hazalakkaya.eventfriend.core.ui.theme.TextFieldBorder
-import com.hazalakkaya.eventfriend.feature.register.InterestCategory
-import com.hazalakkaya.eventfriend.feature.register.InterestItem
-import com.hazalakkaya.eventfriend.feature.register.InterestProvider
 
 /**
  * Minimum number of interests required for registration
@@ -114,7 +110,11 @@ fun InterestsSection(
         }
 
         Text(
-            text = stringResource(R.string.register_interests_counter, selectedCount, MIN_INTERESTS_REQUIRED),
+            text = stringResource(
+                R.string.register_interests_counter,
+                selectedCount,
+                MIN_INTERESTS_REQUIRED
+            ),
             color = counterColor,
             fontSize = 12.sp
         )
@@ -197,7 +197,7 @@ fun InterestChipsGrid(
     ) {
         interests.forEach { interest ->
             SelectableInterestChip(
-                text = interest.title,
+                interest = interest,
                 isSelected = interest.id in selectedInterestIds,
                 onClick = { onToggleInterest(interest.id) }
             )
@@ -206,11 +206,11 @@ fun InterestChipsGrid(
 }
 
 /**
- * Selectable chip for interest items
+ * Selectable chip for interest items with icon
  */
 @Composable
 fun SelectableInterestChip(
-    text: String,
+    interest: InterestItem,
     isSelected: Boolean,
     onClick: () -> Unit,
     enabled: Boolean = true,
@@ -224,9 +224,9 @@ fun SelectableInterestChip(
         targetValue = if (isSelected) PurpleAccent else TextFieldBorder,
         label = "ChipBorder"
     )
-    val textColor by animateColorAsState(
+    val contentColor by animateColorAsState(
         targetValue = if (isSelected) Color.White else Color.White.copy(alpha = 0.7f),
-        label = "ChipText"
+        label = "ChipContent"
     )
 
     Row(
@@ -241,8 +241,19 @@ fun SelectableInterestChip(
             .clickable(enabled = enabled) { onClick() }
             .padding(horizontal = 14.dp, vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(4.dp)
+        horizontalArrangement = Arrangement.spacedBy(6.dp)
     ) {
+        Icon(
+            imageVector = interest.icon,
+            contentDescription = null,
+            tint = contentColor,
+            modifier = Modifier.size(18.dp)
+        )
+        Text(
+            text = interest.title,
+            color = contentColor,
+            fontSize = 14.sp
+        )
         if (isSelected) {
             Icon(
                 imageVector = Icons.Default.Check,
@@ -251,11 +262,6 @@ fun SelectableInterestChip(
                 modifier = Modifier.size(16.dp)
             )
         }
-        Text(
-            text = text,
-            color = textColor,
-            fontSize = 14.sp
-        )
     }
 }
 
@@ -331,12 +337,12 @@ private fun SelectableInterestChipPreview() {
             horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             SelectableInterestChip(
-                text = "Futbol",
+                interest = InterestProvider.allInterests[0],
                 isSelected = true,
                 onClick = {}
             )
             SelectableInterestChip(
-                text = "Basketbol",
+                interest = InterestProvider.allInterests[1],
                 isSelected = false,
                 onClick = {}
             )

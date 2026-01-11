@@ -1,6 +1,7 @@
 package com.hazalakkaya.eventfriend.di
 
 import com.hazalakkaya.eventfriend.BuildConfig.BASE_URL
+import com.hazalakkaya.eventfriend.core.util.SessionManager
 import com.hazalakkaya.eventfriend.core.util.TokenManager
 import com.hazalakkaya.eventfriend.data.remote.api.ApiService
 import dagger.Module
@@ -23,7 +24,10 @@ object NetworkModule {
 
     @Provides
     @Singleton
-    fun provideAuthInterceptor(tokenManager: TokenManager): Interceptor = Interceptor { chain ->
+    fun provideAuthInterceptor(
+        tokenManager: TokenManager,
+        sessionManager: SessionManager
+    ): Interceptor = Interceptor { chain ->
         val token = tokenManager.getAccessTokenSync()
         val request = if (token != null) {
             chain.request().newBuilder()
@@ -32,7 +36,16 @@ object NetworkModule {
         } else {
             chain.request()
         }
-        chain.proceed(request)
+
+        val response = chain.proceed(request)
+
+        if (response.code == 401 || response.code == 403) {
+            kotlinx.coroutines.runBlocking {
+                sessionManager.logout()
+            }
+        }
+
+        response
     }
 
     @Provides

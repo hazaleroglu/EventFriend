@@ -2,11 +2,11 @@ package com.hazalakkaya.eventfriend.feature.interests
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.hazalakkaya.eventfriend.core.ui.components.MIN_INTERESTS_REQUIRED
 import com.hazalakkaya.eventfriend.core.util.DataStoreManager
 import com.hazalakkaya.eventfriend.feature.register.InterestCategory
 import com.hazalakkaya.eventfriend.feature.register.InterestItem
 import com.hazalakkaya.eventfriend.feature.register.InterestProvider
+import com.hazalakkaya.eventfriend.feature.register.MIN_INTERESTS_REQUIRED
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow

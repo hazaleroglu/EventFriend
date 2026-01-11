@@ -33,7 +33,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import com.hazalakkaya.eventfriend.R
-import com.hazalakkaya.eventfriend.core.ui.components.InterestsSection
 import com.hazalakkaya.eventfriend.core.ui.theme.BackgroundColor
 import com.hazalakkaya.eventfriend.core.ui.theme.EventFriendTheme
 import com.hazalakkaya.eventfriend.core.ui.theme.PurpleAccent
@@ -42,6 +41,7 @@ import com.hazalakkaya.eventfriend.core.util.LogComposableLifecycle
 import com.hazalakkaya.eventfriend.feature.register.InterestCategory
 import com.hazalakkaya.eventfriend.feature.register.InterestItem
 import com.hazalakkaya.eventfriend.feature.register.InterestProvider
+import com.hazalakkaya.eventfriend.feature.register.InterestsSection
 
 @Composable
 fun InterestsSelectionScreen(

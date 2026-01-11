@@ -36,10 +36,15 @@ fun NavGraphBuilder.appNavGraph(
         val vm: LoginViewModel = hiltViewModel()
         LoginScreen(
             viewModel = vm,
-            onLoginSuccess = {
-                // Navigate to interests if not selected, otherwise home
-                navController.navigate(AppDestinations.InterestsSelection) {
-                    popUpTo(AppDestinations.Login) { inclusive = true }
+            onLoginSuccess = { hasSelectedInterests ->
+                if (hasSelectedInterests) {
+                    navController.navigate(AppDestinations.Home) {
+                        popUpTo(AppDestinations.Login) { inclusive = true }
+                    }
+                } else {
+                    navController.navigate(AppDestinations.InterestsSelection) {
+                        popUpTo(AppDestinations.Login) { inclusive = true }
+                    }
                 }
             },
             onBackClick = { navController.popBackStack() },

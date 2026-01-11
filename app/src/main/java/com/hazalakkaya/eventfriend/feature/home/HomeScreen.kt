@@ -1,6 +1,5 @@
 package com.hazalakkaya.eventfriend.feature.home
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Icon
 import androidx.compose.material3.NavigationBar
@@ -39,7 +38,7 @@ fun HomeScreen() {
     Scaffold(
         contentColor = BackgroundColor,
         bottomBar = {
-            NavigationBar(modifier = Modifier.background(BackgroundColor)) {
+            NavigationBar(containerColor = BackgroundColor) {
                 val navBackStackEntry by homeNavController.currentBackStackEntryAsState()
                 val currentDestination = navBackStackEntry?.destination
 

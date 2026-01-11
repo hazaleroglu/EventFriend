@@ -100,7 +100,7 @@ fun ProfileScreen(
         ModalBottomSheet(
             onDismissRequest = { showBottomSheet = false },
             sheetState = sheetState,
-            containerColor = TextFieldBorder.copy(alpha = 0.95f),
+            containerColor = BackgroundColor,
             contentColor = Color.White
         ) {
             ThemeSelectionContent(

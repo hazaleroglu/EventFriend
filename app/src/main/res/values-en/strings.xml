@@ -70,10 +70,26 @@
     <string name="interest_category_sportive">Sportive</string>
     <string name="interest_category_social">Social</string>
 
-
     <!-- Interests Selection Screen -->
     <string name="interests_screen_title">Select Your Interests</string>
     <string name="interests_screen_subtitle">Select at least 3 interests so we can recommend personalized events</string>
     <string name="interests_screen_continue">Continue</string>
+
+    <!-- Create Event Screen -->
+    <string name="create_event_title">Create Event</string>
+    <string name="create_event_comment">Comment</string>
+    <string name="create_event_comment_placeholder">Tell us about your event...</string>
+    <string name="create_event_category">Category</string>
+    <string name="create_event_date">Date</string>
+    <string name="create_event_time">Time</string>
+    <string name="create_event_location">Location</string>
+    <string name="create_event_select_location">Select location</string>
+    <string name="create_event_button">Create</string>
+    <string name="create_event_cancel">Cancel</string>
+    <string name="create_event_enter_time">Enter time</string>
+
+    <!-- Event Success Screen -->
+    <string name="event_success_title">Event Created Successfully!</string>
+    <string name="event_success_button">Go to Home</string>
 
 </resources>

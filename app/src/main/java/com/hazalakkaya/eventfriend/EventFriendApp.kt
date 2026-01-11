@@ -21,6 +21,16 @@ fun <T : Any> EventFriendApp(
 ) {
     val navController = rememberNavController()
 
+    // Handle session expiry
+    androidx.compose.runtime.LaunchedEffect(Unit) {
+        viewModel.sessionExpired.collect {
+            viewModel.clearTokens()
+            navController.navigate(AppDestinations.Login) {
+                popUpTo(0) { inclusive = true }
+            }
+        }
+    }
+
     Box(
         modifier = Modifier
             .fillMaxSize(),
