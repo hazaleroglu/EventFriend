@@ -24,6 +24,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ExitToApp
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.outlined.Chat
 import androidx.compose.material.icons.outlined.Settings
@@ -73,7 +74,8 @@ import kotlinx.coroutines.launch
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ProfileScreen(
-    viewModel: ProfileViewModel = hiltViewModel()
+    viewModel: ProfileViewModel = hiltViewModel(),
+    onLogout: () -> Unit = {}
 ) {
     LogComposableLifecycle("ProfileScreen")
 
@@ -83,6 +85,13 @@ fun ProfileScreen(
     var showBottomSheet by remember { mutableStateOf(false) }
     val sheetState = rememberModalBottomSheetState()
     val scope = rememberCoroutineScope()
+
+    // Navigate to login when logged out
+    androidx.compose.runtime.LaunchedEffect(uiState.isLoggedOut) {
+        if (uiState.isLoggedOut) {
+            onLogout()
+        }
+    }
 
     ProfileScreenContent(
         username = uiState.username,
@@ -107,6 +116,13 @@ fun ProfileScreen(
                 currentThemeMode = currentThemeMode,
                 onThemeModeSelected = { mode ->
                     viewModel.setThemeMode(mode)
+                    scope.launch {
+                        sheetState.hide()
+                        showBottomSheet = false
+                    }
+                },
+                onLogoutClick = {
+                    viewModel.logout()
                     scope.launch {
                         sheetState.hide()
                         showBottomSheet = false
@@ -361,7 +377,8 @@ fun ProfileTabs(
 @Composable
 fun ThemeSelectionContent(
     currentThemeMode: ThemeMode,
-    onThemeModeSelected: (ThemeMode) -> Unit
+    onThemeModeSelected: (ThemeMode) -> Unit,
+    onLogoutClick: () -> Unit = {}
 ) {
     Column(
         modifier = Modifier
@@ -391,6 +408,30 @@ fun ThemeSelectionContent(
             isSelected = currentThemeMode == ThemeMode.DARK,
             onClick = { onThemeModeSelected(ThemeMode.DARK) }
         )
+
+        Spacer(modifier = Modifier.height(24.dp))
+
+        // Logout Button
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .clickable { onLogoutClick() }
+                .padding(horizontal = 16.dp, vertical = 14.dp),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Text(
+                text = "Çıkış Yap",
+                style = MaterialTheme.typography.bodyLarge,
+                color = Color(0xFFE57373)
+            )
+            Icon(
+                imageVector = Icons.AutoMirrored.Filled.ExitToApp,
+                contentDescription = "Logout",
+                tint = Color(0xFFE57373),
+                modifier = Modifier.size(20.dp)
+            )
+        }
 
         Spacer(modifier = Modifier.height(24.dp))
     }

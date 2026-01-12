@@ -5,7 +5,7 @@ import com.hazalakkaya.eventfriend.data.remote.api.ApiService
 import com.hazalakkaya.eventfriend.domain.model.Notification
 import com.hazalakkaya.eventfriend.domain.model.Page
 import com.hazalakkaya.eventfriend.domain.repository.NotificationRepository
-import jakarta.inject.Inject
+import javax.inject.Inject
 
 class NotificationRepositoryImpl @Inject constructor(
     private val api: ApiService

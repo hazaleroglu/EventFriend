@@ -54,6 +54,18 @@ interface ApiService {
     @GET("api/v1/users/{username}")
     suspend fun getPublicProfile(@Path("username") username: String): Response<ApiResponseDto<PublicUserResponseDto>>
 
+    @GET("api/v1/users/me/events/created")
+    suspend fun getMyCreatedEvents(
+        @Query("page") page: Int = 0,
+        @Query("size") size: Int = 20
+    ): Response<ApiResponseDto<PageResponseDto<EventResponseDto>>>
+
+    @GET("api/v1/users/me/events/joined")
+    suspend fun getMyJoinedEvents(
+        @Query("page") page: Int = 0,
+        @Query("size") size: Int = 20
+    ): Response<ApiResponseDto<PageResponseDto<EventResponseDto>>>
+
     // ==================== EVENTS ====================
     @POST("api/v1/events")
     suspend fun createEvent(@Body request: CreateEventRequestDto): Response<ApiResponseDto<EventResponseDto>>

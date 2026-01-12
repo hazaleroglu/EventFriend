@@ -3,6 +3,8 @@ package com.hazalakkaya.eventfriend.data.repository
 import com.hazalakkaya.eventfriend.data.mapper.toDomain
 import com.hazalakkaya.eventfriend.data.remote.api.ApiService
 import com.hazalakkaya.eventfriend.data.remote.dto.UpdateUserRequestDto
+import com.hazalakkaya.eventfriend.domain.model.Event
+import com.hazalakkaya.eventfriend.domain.model.Page
 import com.hazalakkaya.eventfriend.domain.model.PublicUser
 import com.hazalakkaya.eventfriend.domain.model.User
 import com.hazalakkaya.eventfriend.domain.repository.UserRepository
@@ -51,6 +53,28 @@ class UserRepositoryImpl @Inject constructor(
             body.data.toDomain()
         } else {
             throw Exception(body?.message ?: "Failed to update profile")
+        }
+    }
+
+    override suspend fun getMyCreatedEvents(page: Int, size: Int): Result<Page<Event>> = safeApiCall {
+        val response = api.getMyCreatedEvents(page, size)
+        val body = response.body()
+
+        if (response.isSuccessful && body?.success == true && body.data != null) {
+            body.data.toDomain { it.toDomain() }
+        } else {
+            throw Exception(body?.message ?: "Failed to get created events")
+        }
+    }
+
+    override suspend fun getMyJoinedEvents(page: Int, size: Int): Result<Page<Event>> = safeApiCall {
+        val response = api.getMyJoinedEvents(page, size)
+        val body = response.body()
+
+        if (response.isSuccessful && body?.success == true && body.data != null) {
+            body.data.toDomain { it.toDomain() }
+        } else {
+            throw Exception(body?.message ?: "Failed to get joined events")
         }
     }
 

@@ -3,7 +3,7 @@ package com.hazalakkaya.eventfriend.domain.usecase
 import com.hazalakkaya.eventfriend.domain.model.PublicUser
 import com.hazalakkaya.eventfriend.domain.model.User
 import com.hazalakkaya.eventfriend.domain.repository.UserRepository
-import jakarta.inject.Inject
+import javax.inject.Inject
 
 class GetCurrentUserUseCase @Inject constructor(
     private val userRepository: UserRepository
@@ -28,4 +28,16 @@ class UpdateProfileUseCase @Inject constructor(
         phoneNumber: String? = null,
         interests: List<String>? = null
     ): Result<User> = userRepository.updateProfile(fullName, username, email, birthday, phoneNumber, interests)
+}
+
+class GetMyCreatedEventsUseCase @Inject constructor(
+    private val userRepository: UserRepository
+) {
+    suspend operator fun invoke(page: Int = 0, size: Int = 20) = userRepository.getMyCreatedEvents(page, size)
+}
+
+class GetMyJoinedEventsUseCase @Inject constructor(
+    private val userRepository: UserRepository
+) {
+    suspend operator fun invoke(page: Int = 0, size: Int = 20) = userRepository.getMyJoinedEvents(page, size)
 }

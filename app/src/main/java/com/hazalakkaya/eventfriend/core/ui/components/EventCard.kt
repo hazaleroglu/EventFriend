@@ -10,11 +10,13 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -74,7 +76,6 @@ fun EventCard(
         colors = CardDefaults.cardColors(
             containerColor = TextFieldBorder.copy(alpha = 0.3f)
         ),
-        elevation = CardDefaults.cardElevation(defaultElevation = 4.dp)
     ) {
         Box {
             // Decorative arc at bottom right
@@ -178,11 +179,9 @@ fun EventCard(
                     fontSize = 14.sp
                 )
 
-                Spacer(modifier = Modifier.height(4.dp))
-
                 // Description Body
                 Text(
-                    text = event.title + (event.description?.let { "\n$it" } ?: ""),
+                    text = event.description?.let { "\n$it" } ?: "",
                     color = Color.White.copy(alpha = 0.8f),
                     fontSize = 14.sp,
                     maxLines = if (expanded) Int.MAX_VALUE else 2,

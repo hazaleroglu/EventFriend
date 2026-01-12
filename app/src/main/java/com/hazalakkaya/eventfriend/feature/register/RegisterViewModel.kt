@@ -1,5 +1,7 @@
 package com.hazalakkaya.eventfriend.feature.register
 
+import android.net.Uri
+
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.hazalakkaya.eventfriend.domain.usecase.RegisterUseCase
@@ -37,6 +39,10 @@ class RegisterViewModel @Inject constructor(
 
     fun updateConfirmPassword(confirmPassword: String) {
         _uiState.update { it.copy(confirmPassword = confirmPassword, error = null) }
+    }
+
+    fun updateProfilePhoto(uri: Uri?) {
+        _uiState.update { it.copy(profilePhotoUri = uri, error = null) }
     }
 
     fun register() {
@@ -102,6 +108,7 @@ data class RegisterUiState(
     val username: String = "",
     val password: String = "",
     val confirmPassword: String = "",
+    val profilePhotoUri: Uri? = null,
     val isLoading: Boolean = false,
     val isSuccess: Boolean = false,
     val error: String? = null

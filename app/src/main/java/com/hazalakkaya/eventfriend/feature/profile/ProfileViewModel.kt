@@ -4,8 +4,12 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.hazalakkaya.eventfriend.core.ui.theme.ThemeMode
 import com.hazalakkaya.eventfriend.core.util.DataStoreManager
+import com.hazalakkaya.eventfriend.core.util.GlobalEventManager
 import com.hazalakkaya.eventfriend.domain.model.Event
-import com.hazalakkaya.eventfriend.domain.model.EventOwner
+import com.hazalakkaya.eventfriend.domain.usecase.GetCurrentUserUseCase
+import com.hazalakkaya.eventfriend.domain.usecase.GetMyCreatedEventsUseCase
+import com.hazalakkaya.eventfriend.domain.usecase.GetMyJoinedEventsUseCase
+import com.hazalakkaya.eventfriend.domain.usecase.LogoutUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -17,18 +21,25 @@ import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 data class ProfileUiState(
-    val username: String = "Doğa Akkaya",
-    val avatarUrl: String = "https://ui-avatars.com/api/?name=Doga+Akkaya&background=FF7C3AED&color=fff",
+    val username: String = "",
+    val fullName: String = "",
+    val avatarUrl: String = "",
     val selectedTab: Int = 0,
     val createdEvents: List<Event> = emptyList(),
     val joinedEvents: List<Event> = emptyList(),
     val isLoading: Boolean = false,
+    val isLoggedOut: Boolean = false,
     val error: String? = null
 )
 
 @HiltViewModel
 class ProfileViewModel @Inject constructor(
-    private val dataStoreManager: DataStoreManager
+    private val dataStoreManager: DataStoreManager,
+    private val globalEventManager: GlobalEventManager,
+    private val getCurrentUserUseCase: GetCurrentUserUseCase,
+    private val getMyCreatedEventsUseCase: GetMyCreatedEventsUseCase,
+    private val getMyJoinedEventsUseCase: GetMyJoinedEventsUseCase,
+    private val logoutUseCase: LogoutUseCase
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(ProfileUiState())
@@ -42,48 +53,56 @@ class ProfileViewModel @Inject constructor(
         )
 
     init {
-        loadMockData()
+        loadProfileData()
+        observeRefreshEvents()
     }
 
-    private fun loadMockData() {
-        // Mock data for demonstration
-        val createdEvents = listOf(
-            Event(
-                id = "1",
-                title = "Tenis oynamak istiyorum. Bana eşlik eder misin?",
-                description = null,
-                category = "Tenis",
-                eventDate = "23.12.2024",
-                eventTime = "10:00 - 11:00",
-                location = "Caddebostan Sahil",
-                maxParticipants = 2,
-                participantCount = 1,
-                createdAt = "23.12.2024",
-                owner = EventOwner("1", "dogakkaya", "Doğa Akkaya")
-            )
-        )
+    private fun observeRefreshEvents() {
+        viewModelScope.launch {
+            globalEventManager.refreshEvents.collect {
+                loadProfileData()
+            }
+        }
+    }
 
-        val joinedEvents = listOf(
-            Event(
-                id = "2",
-                title = "Tenis oynamak istiyorum. Bana eşlik eder misin?",
-                description = null,
-                category = "Tenis",
-                eventDate = "23.12.2024",
-                eventTime = "10:00 - 11:00",
-                location = "Caddebostan Sahil",
-                maxParticipants = 2,
-                participantCount = 1,
-                createdAt = "23.12.2024",
-                owner = EventOwner("2", "tahaaltinisik", "Taha Altınışık")
-            )
-        )
+    fun loadProfileData() {
+        viewModelScope.launch {
+            _uiState.update { it.copy(isLoading = true, error = null) }
 
-        _uiState.update {
-            it.copy(
-                createdEvents = createdEvents,
-                joinedEvents = joinedEvents
-            )
+            // Load user info
+            getCurrentUserUseCase()
+                .onSuccess { user ->
+                    _uiState.update {
+                        it.copy(
+                            username = user.username,
+                            fullName = user.fullName ?: user.username,
+                            avatarUrl = "https://ui-avatars.com/api/?name=${user.username}&background=7C3AED&color=fff"
+                        )
+                    }
+                }
+                .onFailure { e ->
+                    _uiState.update { it.copy(error = e.message) }
+                }
+
+            // Load created events
+            getMyCreatedEventsUseCase()
+                .onSuccess { page ->
+                    _uiState.update { it.copy(createdEvents = page.content) }
+                }
+                .onFailure { e ->
+                    _uiState.update { it.copy(error = e.message) }
+                }
+
+            // Load joined events
+            getMyJoinedEventsUseCase()
+                .onSuccess { page ->
+                    _uiState.update { it.copy(joinedEvents = page.content) }
+                }
+                .onFailure { e ->
+                    _uiState.update { it.copy(error = e.message) }
+                }
+
+            _uiState.update { it.copy(isLoading = false) }
         }
     }
 
@@ -94,6 +113,18 @@ class ProfileViewModel @Inject constructor(
     fun setThemeMode(mode: ThemeMode) {
         viewModelScope.launch {
             dataStoreManager.setThemeMode(mode)
+        }
+    }
+
+    fun logout() {
+        viewModelScope.launch {
+            logoutUseCase()
+                .onSuccess {
+                    _uiState.update { it.copy(isLoggedOut = true) }
+                }
+                .onFailure { e ->
+                    _uiState.update { it.copy(error = e.message) }
+                }
         }
     }
 }

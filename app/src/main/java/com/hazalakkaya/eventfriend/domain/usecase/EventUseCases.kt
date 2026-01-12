@@ -4,7 +4,7 @@ import com.hazalakkaya.eventfriend.domain.model.Event
 import com.hazalakkaya.eventfriend.domain.model.EventDetail
 import com.hazalakkaya.eventfriend.domain.model.Page
 import com.hazalakkaya.eventfriend.domain.repository.EventRepository
-import jakarta.inject.Inject
+import javax.inject.Inject
 
 class CreateEventUseCase @Inject constructor(
     private val eventRepository: EventRepository

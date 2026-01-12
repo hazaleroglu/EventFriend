@@ -101,6 +101,12 @@ fun NavGraphBuilder.appNavGraph(
 
     // HOME
     composable<AppDestinations.Home> {
-        HomeScreen()
+        HomeScreen(
+            onLogout = {
+                navController.navigate(AppDestinations.Login) {
+                    popUpTo(0) { inclusive = true }
+                }
+            }
+        )
     }
 }

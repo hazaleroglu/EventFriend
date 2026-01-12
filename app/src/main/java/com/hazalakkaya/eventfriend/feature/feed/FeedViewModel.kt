@@ -2,6 +2,7 @@ package com.hazalakkaya.eventfriend.feature.feed
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.hazalakkaya.eventfriend.core.util.GlobalEventManager
 import com.hazalakkaya.eventfriend.domain.model.Event
 import com.hazalakkaya.eventfriend.domain.usecase.GetFeedUseCase
 import com.hazalakkaya.eventfriend.domain.usecase.JoinEventUseCase
@@ -16,7 +17,8 @@ import javax.inject.Inject
 @HiltViewModel
 class FeedViewModel @Inject constructor(
     private val getFeedUseCase: GetFeedUseCase,
-    private val joinEventUseCase: JoinEventUseCase
+    private val joinEventUseCase: JoinEventUseCase,
+    private val globalEventManager: GlobalEventManager
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(FeedUiState())
@@ -24,6 +26,15 @@ class FeedViewModel @Inject constructor(
 
     init {
         loadFeed()
+        observeRefreshEvents()
+    }
+
+    private fun observeRefreshEvents() {
+        viewModelScope.launch {
+            globalEventManager.refreshEvents.collect {
+                loadFeed()
+            }
+        }
     }
 
     fun loadFeed() {

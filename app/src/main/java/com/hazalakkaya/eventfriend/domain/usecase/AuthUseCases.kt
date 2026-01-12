@@ -2,8 +2,8 @@ package com.hazalakkaya.eventfriend.domain.usecase
 
 import com.hazalakkaya.eventfriend.domain.model.AuthResult
 import com.hazalakkaya.eventfriend.domain.repository.AuthRepository
-import jakarta.inject.Inject
 import kotlinx.coroutines.flow.Flow
+import javax.inject.Inject
 
 class RegisterUseCase @Inject constructor(
     private val authRepository: AuthRepository
@@ -20,10 +20,20 @@ class RegisterUseCase @Inject constructor(
         // Validation
         if (fullName.isBlank()) return Result.failure(IllegalArgumentException("Full name is required"))
         if (username.length < 3) return Result.failure(IllegalArgumentException("Username must be at least 3 characters"))
-        if (!android.util.Patterns.EMAIL_ADDRESS.matcher(email).matches()) return Result.failure(IllegalArgumentException("Invalid email format"))
+        if (!android.util.Patterns.EMAIL_ADDRESS.matcher(email).matches()) return Result.failure(
+            IllegalArgumentException("Invalid email format")
+        )
         if (password.length < 8) return Result.failure(IllegalArgumentException("Password must be at least 8 characters"))
 
-        return authRepository.register(fullName, username, email, password, birthday, phoneNumber, interests)
+        return authRepository.register(
+            fullName,
+            username,
+            email,
+            password,
+            birthday,
+            phoneNumber,
+            interests
+        )
     }
 }
 

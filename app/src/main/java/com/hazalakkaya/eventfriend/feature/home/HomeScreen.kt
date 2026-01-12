@@ -30,7 +30,9 @@ import com.hazalakkaya.eventfriend.feature.profile.ProfileScreen
 import com.hazalakkaya.eventfriend.feature.search.SearchScreen
 
 @Composable
-fun HomeScreen() {
+fun HomeScreen(
+    onLogout: () -> Unit = {}
+) {
     LogComposableLifecycle("HomeScreen")
     val homeNavController = rememberNavController()
     val items = HomeBottomNavItems.items
@@ -94,7 +96,9 @@ fun HomeScreen() {
                 NotificationScreen()
             }
             composable<HomeDestinations.Profile> {
-                ProfileScreen()
+                ProfileScreen(
+                    onLogout = onLogout
+                )
             }
         }
     }

@@ -2,6 +2,7 @@ package com.hazalakkaya.eventfriend.feature.event
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.hazalakkaya.eventfriend.core.util.GlobalEventManager
 import com.hazalakkaya.eventfriend.domain.usecase.CreateEventUseCase
 import com.hazalakkaya.eventfriend.feature.register.InterestItem
 import com.hazalakkaya.eventfriend.feature.register.InterestProvider
@@ -40,7 +41,8 @@ data class CreateEventUiState(
 
 @HiltViewModel
 class CreateEventViewModel @Inject constructor(
-    private val createEventUseCase: CreateEventUseCase
+    private val createEventUseCase: CreateEventUseCase,
+    private val globalEventManager: GlobalEventManager
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(CreateEventUiState())
@@ -131,6 +133,9 @@ class CreateEventViewModel @Inject constructor(
                 maxParticipants = null
             )
                 .onSuccess {
+                    viewModelScope.launch {
+                        globalEventManager.triggerRefresh()
+                    }
                     _uiState.update { it.copy(isLoading = false, isSuccess = true) }
                 }
                 .onFailure { exception ->

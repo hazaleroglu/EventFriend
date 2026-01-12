@@ -30,6 +30,7 @@ import androidx.compose.material.icons.filled.CalendarMonth
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.LocationOn
 import androidx.compose.material.icons.filled.Search
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
@@ -91,12 +92,12 @@ fun EventCreateScreen(
 
     val uiState by viewModel.uiState.collectAsState()
     val snackbarHostState = remember { SnackbarHostState() }
+    var showSuccessDialog by remember { mutableStateOf(false) }
 
-    // Navigate on success
+    // Show success dialog on success
     LaunchedEffect(uiState.isSuccess) {
         if (uiState.isSuccess) {
-            onEventCreated()
-            viewModel.resetState()
+            showSuccessDialog = true
         }
     }
 
@@ -106,6 +107,37 @@ fun EventCreateScreen(
             snackbarHostState.showSnackbar(error)
             viewModel.clearError()
         }
+    }
+
+
+    // Success Dialog
+    if (showSuccessDialog) {
+        AlertDialog(
+            onDismissRequest = { },
+            title = {
+                Text(
+                    text = "Başarılı",
+                    fontWeight = FontWeight.Bold
+                )
+            },
+            text = {
+                Text("Etkinliğiniz başarıyla oluşturuldu!")
+            },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        showSuccessDialog = false
+                        viewModel.resetState()
+                        onEventCreated()
+                    }
+                ) {
+                    Text("Tamam", color = PurpleAccent)
+                }
+            },
+            containerColor = BackgroundColor,
+            titleContentColor = Color.White,
+            textContentColor = Color.White.copy(alpha = 0.8f)
+        )
     }
 
     Box(modifier = Modifier.fillMaxSize()) {
