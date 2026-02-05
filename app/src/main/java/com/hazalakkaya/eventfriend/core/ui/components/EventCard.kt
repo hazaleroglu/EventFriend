@@ -302,7 +302,7 @@ fun EventCardPreview() {
                     maxParticipants = 2,
                     participantCount = 1,
                     createdAt = "22.12.2024",
-                    owner = EventOwner("1", "dogakkaya", "Doğa Akkaya")
+                    owner = EventOwner("1", "dogakkaya", fullName = "Doğa Akkaya", avatarUrl = null)
                 ),
                 onJoinClick = {}
             )

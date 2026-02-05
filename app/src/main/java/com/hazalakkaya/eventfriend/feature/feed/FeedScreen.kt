@@ -143,7 +143,7 @@ fun FeedScreenPreview() {
             maxParticipants = 2,
             participantCount = 1,
             createdAt = "22.12.2024",
-            owner = EventOwner("1", "dogakkaya", "Doğa Akkaya")
+            owner = EventOwner("1", "dogakkaya", "Doğa Akkaya", avatarUrl = null)
         ),
         Event(
             id = "2",
@@ -156,7 +156,7 @@ fun FeedScreenPreview() {
             maxParticipants = 14,
             participantCount = 13,
             createdAt = "24.12.2024",
-            owner = EventOwner("2", "ahmet", "Ahmet Yılmaz")
+            owner = EventOwner("2", "ahmet", "Ahmet Yılmaz", avatarUrl = null)
         )
     )
 

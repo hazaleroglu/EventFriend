@@ -116,12 +116,12 @@ fun EventCreateScreen(
             onDismissRequest = { },
             title = {
                 Text(
-                    text = "Başarılı",
+                    text = stringResource(R.string.event_success_title),
                     fontWeight = FontWeight.Bold
                 )
             },
             text = {
-                Text("Etkinliğiniz başarıyla oluşturuldu!")
+                Text(stringResource(R.string.event_success_message))
             },
             confirmButton = {
                 TextButton(
@@ -131,7 +131,7 @@ fun EventCreateScreen(
                         onEventCreated()
                     }
                 ) {
-                    Text("Tamam", color = PurpleAccent)
+                    Text(stringResource(R.string.btn_ok), color = PurpleAccent)
                 }
             },
             containerColor = BackgroundColor,

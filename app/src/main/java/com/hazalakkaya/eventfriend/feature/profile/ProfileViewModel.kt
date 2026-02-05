@@ -1,5 +1,6 @@
 package com.hazalakkaya.eventfriend.feature.profile
 
+import android.net.Uri
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.hazalakkaya.eventfriend.core.ui.theme.ThemeMode
@@ -10,6 +11,7 @@ import com.hazalakkaya.eventfriend.domain.usecase.GetCurrentUserUseCase
 import com.hazalakkaya.eventfriend.domain.usecase.GetMyCreatedEventsUseCase
 import com.hazalakkaya.eventfriend.domain.usecase.GetMyJoinedEventsUseCase
 import com.hazalakkaya.eventfriend.domain.usecase.LogoutUseCase
+import com.hazalakkaya.eventfriend.domain.usecase.UploadProfilePhotoUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -39,7 +41,8 @@ class ProfileViewModel @Inject constructor(
     private val getCurrentUserUseCase: GetCurrentUserUseCase,
     private val getMyCreatedEventsUseCase: GetMyCreatedEventsUseCase,
     private val getMyJoinedEventsUseCase: GetMyJoinedEventsUseCase,
-    private val logoutUseCase: LogoutUseCase
+    private val logoutUseCase: LogoutUseCase,
+    private val uploadProfilePhotoUseCase: UploadProfilePhotoUseCase
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(ProfileUiState())
@@ -76,7 +79,7 @@ class ProfileViewModel @Inject constructor(
                         it.copy(
                             username = user.username,
                             fullName = user.fullName ?: user.username,
-                            avatarUrl = "https://ui-avatars.com/api/?name=${user.username}&background=7C3AED&color=fff"
+                            avatarUrl = user.avatarUrl ?: "https://ui-avatars.com/api/?name=${user.username}&background=7C3AED&color=fff"
                         )
                     }
                 }
@@ -124,6 +127,24 @@ class ProfileViewModel @Inject constructor(
                 }
                 .onFailure { e ->
                     _uiState.update { it.copy(error = e.message) }
+                }
+        }
+    }
+
+    fun uploadProfilePhoto(photoUri: Uri) {
+        viewModelScope.launch {
+            _uiState.update { it.copy(isLoading = true) }
+            uploadProfilePhotoUseCase(photoUri)
+                .onSuccess { user ->
+                    _uiState.update {
+                        it.copy(
+                            avatarUrl = user.avatarUrl ?: "https://ui-avatars.com/api/?name=${user.username}&background=7C3AED&color=fff",
+                            isLoading = false
+                        )
+                    }
+                }
+                .onFailure { e ->
+                    _uiState.update { it.copy(error = e.message, isLoading = false) }
                 }
         }
     }

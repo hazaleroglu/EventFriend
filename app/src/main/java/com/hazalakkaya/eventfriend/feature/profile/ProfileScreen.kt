@@ -1,6 +1,9 @@
 package com.hazalakkaya.eventfriend.feature.profile
 
 import android.content.res.Configuration
+import android.net.Uri
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
@@ -25,8 +28,12 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ExitToApp
+import androidx.compose.material.icons.filled.CameraAlt
 import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.filled.Edit
+import androidx.compose.material.icons.filled.PhotoLibrary
 import androidx.compose.material.icons.outlined.Chat
+import androidx.compose.material.icons.outlined.ChatBubbleOutline
 import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -53,6 +60,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -86,6 +94,9 @@ fun ProfileScreen(
     val sheetState = rememberModalBottomSheetState()
     val scope = rememberCoroutineScope()
 
+    // Local photo selection state (overrides server avatar until uploaded)
+    var selectedPhotoUri by remember { mutableStateOf<android.net.Uri?>(null) }
+
     // Navigate to login when logged out
     androidx.compose.runtime.LaunchedEffect(uiState.isLoggedOut) {
         if (uiState.isLoggedOut) {
@@ -95,14 +106,19 @@ fun ProfileScreen(
 
     ProfileScreenContent(
         username = uiState.username,
-        avatarUrl = uiState.avatarUrl,
+        avatarUrl = selectedPhotoUri?.toString() ?: uiState.avatarUrl,
         selectedTab = uiState.selectedTab,
         createdEvents = uiState.createdEvents,
         joinedEvents = uiState.joinedEvents,
         onTabSelected = { viewModel.selectTab(it) },
         onSettingsClick = { showBottomSheet = true },
         onChatClick = { /* TODO: Navigate to chat */ },
-        onJoinClick = { /* TODO: Handle join click */ }
+        onJoinClick = { /* TODO: Handle join click */ },
+        onPhotoChange = { uri ->
+            println("ProfileScreen: onPhotoChange triggered. Uri: $uri")
+            selectedPhotoUri = uri
+            uri?.let { viewModel.uploadProfilePhoto(it) }
+        }
     )
 
     if (showBottomSheet) {
@@ -143,7 +159,8 @@ fun ProfileScreenContent(
     onTabSelected: (Int) -> Unit,
     onSettingsClick: () -> Unit,
     onChatClick: () -> Unit,
-    onJoinClick: (String) -> Unit
+    onJoinClick: (String) -> Unit,
+    onPhotoChange: (android.net.Uri?) -> Unit = {}
 ) {
     Column(
         modifier = Modifier
@@ -158,7 +175,8 @@ fun ProfileScreenContent(
         ProfileHeader(
             avatarUrl = avatarUrl,
             onChatClick = onChatClick,
-            onSettingsClick = onSettingsClick
+            onSettingsClick = onSettingsClick,
+            onPhotoChange = onPhotoChange
         )
 
         Spacer(modifier = Modifier.height(16.dp))
@@ -203,12 +221,44 @@ fun ProfileScreenContent(
     }
 }
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ProfileHeader(
     avatarUrl: String,
     onChatClick: () -> Unit,
-    onSettingsClick: () -> Unit
+    onSettingsClick: () -> Unit,
+    onPhotoChange: (Uri?) -> Unit = {}
 ) {
+    val context = androidx.compose.ui.platform.LocalContext.current
+    var showPhotoOptionsSheet by remember { mutableStateOf(false) }
+    val scope = rememberCoroutineScope()
+    val sheetState = rememberModalBottomSheetState()
+
+    val galleryLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.GetContent()
+    ) { uri: Uri? ->
+        onPhotoChange(uri)
+    }
+
+    // For camera: prepare URI first, then launch
+    var cameraPhotoUri by remember { mutableStateOf<Uri?>(null) }
+    val cameraLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.TakePicture()
+    ) { success ->
+        if (success) {
+            onPhotoChange(cameraPhotoUri)
+        }
+    }
+
+    fun createPhotoUri(): Uri {
+        val file = java.io.File(context.cacheDir, "profile_photo_${System.currentTimeMillis()}.jpg")
+        return androidx.core.content.FileProvider.getUriForFile(
+            context,
+            "${context.packageName}.provider",
+            file
+        )
+    }
+
     Row(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.Center,
@@ -220,8 +270,8 @@ fun ProfileHeader(
             modifier = Modifier.size(48.dp)
         ) {
             Icon(
-                imageVector = Icons.Outlined.Chat,
-                contentDescription = "Chat",
+                imageVector = Icons.Outlined.ChatBubbleOutline,
+                contentDescription = stringResource(R.string.profile_chat_desc),
                 tint = Color.White.copy(alpha = 0.7f),
                 modifier = Modifier.size(28.dp)
             )
@@ -229,25 +279,47 @@ fun ProfileHeader(
 
         Spacer(modifier = Modifier.width(16.dp))
 
-        // Avatar
+        // Avatar with Edit Button
         Box(
-            modifier = Modifier
-                .size(120.dp)
-                .border(
-                    width = 4.dp,
-                    color = PurpleAccent,
-                    shape = CircleShape
-                )
-                .padding(4.dp)
-                .clip(CircleShape)
-                .background(Color.Gray)
+            contentAlignment = Alignment.BottomCenter
         ) {
-            AsyncImage(
-                model = avatarUrl,
-                contentDescription = "Profile Avatar",
-                modifier = Modifier.fillMaxSize(),
-                contentScale = ContentScale.Crop
-            )
+            Box(
+                modifier = Modifier
+                    .size(120.dp)
+                    .border(
+                        width = 4.dp,
+                        color = PurpleAccent,
+                        shape = CircleShape
+                    )
+                    .padding(4.dp)
+                    .clip(CircleShape)
+                    .background(Color.Gray)
+            ) {
+                AsyncImage(
+                    model = avatarUrl,
+                    contentDescription = stringResource(R.string.profile_avatar_desc),
+                    modifier = Modifier.fillMaxSize(),
+                    contentScale = ContentScale.Crop
+                )
+            }
+
+            // Edit Button
+            Box(
+                modifier = Modifier
+                    .offset(y = 8.dp)
+                    .size(32.dp)
+                    .clip(CircleShape)
+                    .background(PurpleAccent)
+                    .clickable { showPhotoOptionsSheet = true },
+                contentAlignment = Alignment.Center
+            ) {
+                Icon(
+                    imageVector = Icons.Default.Edit,
+                    contentDescription = stringResource(R.string.profile_edit_photo),
+                    tint = Color.White,
+                    modifier = Modifier.size(18.dp)
+                )
+            }
         }
 
         Spacer(modifier = Modifier.width(16.dp))
@@ -259,10 +331,94 @@ fun ProfileHeader(
         ) {
             Icon(
                 imageVector = Icons.Outlined.Settings,
-                contentDescription = "Settings",
+                contentDescription = stringResource(R.string.profile_settings_desc),
                 tint = Color.White.copy(alpha = 0.7f),
                 modifier = Modifier.size(28.dp)
             )
+        }
+    }
+
+    // Photo Options Bottom Sheet
+    if (showPhotoOptionsSheet) {
+        ModalBottomSheet(
+            onDismissRequest = { showPhotoOptionsSheet = false },
+            sheetState = sheetState,
+            containerColor = BackgroundColor,
+            contentColor = Color.White
+        ) {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 16.dp, vertical = 8.dp)
+            ) {
+                Text(
+                    text = stringResource(R.string.profile_edit_photo),
+                    style = MaterialTheme.typography.titleLarge,
+                    fontWeight = FontWeight.Bold,
+                    color = Color.White,
+                    modifier = Modifier.padding(bottom = 16.dp)
+                )
+
+                // Take Photo Option
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clickable {
+                            val uri = createPhotoUri()
+                            cameraPhotoUri = uri
+                            cameraLauncher.launch(uri)
+                            scope.launch {
+                                sheetState.hide()
+                                showPhotoOptionsSheet = false
+                            }
+                        }
+                        .padding(vertical = 14.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.CameraAlt,
+                        contentDescription = null,
+                        tint = Color.White,
+                        modifier = Modifier.size(24.dp)
+                    )
+                    Spacer(modifier = Modifier.width(16.dp))
+                    Text(
+                        text = stringResource(R.string.profile_take_photo),
+                        style = MaterialTheme.typography.bodyLarge,
+                        color = Color.White
+                    )
+                }
+
+                // Choose from Gallery Option
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clickable {
+                            galleryLauncher.launch("image/*")
+                            scope.launch {
+                                sheetState.hide()
+                                showPhotoOptionsSheet = false
+                            }
+                        }
+                        .padding(vertical = 14.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.PhotoLibrary,
+                        contentDescription = null,
+                        tint = Color.White,
+                        modifier = Modifier.size(24.dp)
+                    )
+                    Spacer(modifier = Modifier.width(16.dp))
+                    Text(
+                        text = stringResource(R.string.profile_choose_gallery),
+                        style = MaterialTheme.typography.bodyLarge,
+                        color = Color.White
+                    )
+                }
+
+                Spacer(modifier = Modifier.height(24.dp))
+            }
         }
     }
 }
@@ -284,7 +440,7 @@ fun InterestButtons() {
         ) {
             Icon(
                 painter = painterResource(id = R.drawable.ic_launcher_foreground),
-                contentDescription = "Interest 1",
+                contentDescription = stringResource(R.string.profile_interest_desc),
                 tint = Color.White,
                 modifier = Modifier.size(24.dp)
             )
@@ -301,7 +457,7 @@ fun InterestButtons() {
         ) {
             Icon(
                 painter = painterResource(id = R.drawable.ic_launcher_foreground),
-                contentDescription = "Interest 2",
+                contentDescription = stringResource(R.string.profile_interest_desc),
                 tint = Color.White,
                 modifier = Modifier.size(24.dp)
             )
@@ -314,7 +470,10 @@ fun ProfileTabs(
     selectedTab: Int,
     onTabSelected: (Int) -> Unit
 ) {
-    val tabs = listOf("Created", "Joined")
+    val tabs = listOf(
+        stringResource(R.string.profile_tab_created),
+        stringResource(R.string.profile_tab_joined)
+    )
     val density = LocalDensity.current
 
     var tabWidth by remember { mutableIntStateOf(0) }
@@ -386,7 +545,7 @@ fun ThemeSelectionContent(
             .padding(horizontal = 16.dp, vertical = 8.dp)
     ) {
         Text(
-            text = "Tema Seçimi",
+            text = stringResource(R.string.theme_selection_title),
             style = MaterialTheme.typography.titleLarge,
             fontWeight = FontWeight.Bold,
             color = Color.White,
@@ -394,17 +553,17 @@ fun ThemeSelectionContent(
         )
 
         ThemeOption(
-            title = "Sistem",
+            title = stringResource(R.string.theme_system),
             isSelected = currentThemeMode == ThemeMode.SYSTEM,
             onClick = { onThemeModeSelected(ThemeMode.SYSTEM) }
         )
         ThemeOption(
-            title = "Açık",
+            title = stringResource(R.string.theme_light),
             isSelected = currentThemeMode == ThemeMode.LIGHT,
             onClick = { onThemeModeSelected(ThemeMode.LIGHT) }
         )
         ThemeOption(
-            title = "Koyu",
+            title = stringResource(R.string.theme_dark),
             isSelected = currentThemeMode == ThemeMode.DARK,
             onClick = { onThemeModeSelected(ThemeMode.DARK) }
         )
@@ -421,13 +580,13 @@ fun ThemeSelectionContent(
             verticalAlignment = Alignment.CenterVertically
         ) {
             Text(
-                text = "Çıkış Yap",
+                text = stringResource(R.string.logout),
                 style = MaterialTheme.typography.bodyLarge,
                 color = Color(0xFFE57373)
             )
             Icon(
                 imageVector = Icons.AutoMirrored.Filled.ExitToApp,
-                contentDescription = "Logout",
+                contentDescription = stringResource(R.string.logout),
                 tint = Color(0xFFE57373),
                 modifier = Modifier.size(20.dp)
             )
@@ -487,7 +646,7 @@ fun ProfileScreenPreview() {
             maxParticipants = 2,
             participantCount = 1,
             createdAt = "23.12.2024",
-            owner = EventOwner("1", "tahaaltinisik", "Taha Altınışık")
+            owner = EventOwner("1", "tahaaltinisik", "Taha Altınışık", avatarUrl = null)
         ),
         Event(
             id = "2",
@@ -500,7 +659,7 @@ fun ProfileScreenPreview() {
             maxParticipants = 14,
             participantCount = 13,
             createdAt = "24.12.2024",
-            owner = EventOwner("2", "dogakkaya", "Doğa Akkaya")
+            owner = EventOwner("2", "dogakkaya", "Doğa Akkaya", avatarUrl = null)
         )
     )
 

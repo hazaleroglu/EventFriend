@@ -1,5 +1,6 @@
 package com.hazalakkaya.eventfriend.domain.usecase
 
+import android.net.Uri
 import com.hazalakkaya.eventfriend.domain.model.PublicUser
 import com.hazalakkaya.eventfriend.domain.model.User
 import com.hazalakkaya.eventfriend.domain.repository.UserRepository
@@ -28,6 +29,12 @@ class UpdateProfileUseCase @Inject constructor(
         phoneNumber: String? = null,
         interests: List<String>? = null
     ): Result<User> = userRepository.updateProfile(fullName, username, email, birthday, phoneNumber, interests)
+}
+
+class UploadProfilePhotoUseCase @Inject constructor(
+    private val userRepository: UserRepository
+) {
+    suspend operator fun invoke(photoUri: Uri): Result<User> = userRepository.uploadProfilePhoto(photoUri)
 }
 
 class GetMyCreatedEventsUseCase @Inject constructor(

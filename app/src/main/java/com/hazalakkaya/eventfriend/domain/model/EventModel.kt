@@ -18,7 +18,8 @@ data class Event(
 data class EventOwner(
     val id: String,
     val username: String,
-    val fullName: String
+    val fullName: String,
+    val avatarUrl: String?
 )
 
 data class EventDetail(

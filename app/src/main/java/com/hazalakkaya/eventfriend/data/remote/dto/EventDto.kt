@@ -24,7 +24,8 @@ data class UpdateEventRequestDto(
 data class EventOwnerResponseDto(
     val id: String,
     val username: String,
-    val fullName: String
+    val fullName: String,
+    val avatarUrl: String?
 )
 
 data class EventResponseDto(

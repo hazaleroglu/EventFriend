@@ -90,5 +90,21 @@
     <!-- Event Success Screen -->
     <string name="event_success_title">Etkinlik Başarıyla Oluşturuldu!</string>
     <string name="event_success_button">Ana Sayfaya Dön</string>
+    <string name="event_success_message">Etkinliğiniz başarıyla oluşturuldu!</string>
+
+    <!-- Common -->
+    <string name="btn_ok">Tamam</string>
+    <string name="logout">Çıkış Yap</string>
+    <string name="theme_selection_title">Tema Seçimi</string>
+    <string name="add_photo">Fotoğraf Ekle</string>
+
+    <!-- Profile Content Descriptions -->
+    <string name="profile_avatar_desc">Profil Fotoğrafı</string>
+    <string name="profile_chat_desc">Sohbet</string>
+    <string name="profile_settings_desc">Ayarlar</string>
+    <string name="profile_interest_desc">İlgi Alanı</string>
+    <string name="profile_edit_photo">Fotoğrafı Düzenle</string>
+    <string name="profile_take_photo">Fotoğraf Çek</string>
+    <string name="profile_choose_gallery">Galeriden Seç</string>
 
 </resources>

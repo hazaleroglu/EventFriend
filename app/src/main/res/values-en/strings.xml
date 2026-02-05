@@ -91,5 +91,21 @@
     <!-- Event Success Screen -->
     <string name="event_success_title">Event Created Successfully!</string>
     <string name="event_success_button">Go to Home</string>
+    <string name="event_success_message">Your event has been created successfully!</string>
+
+    <!-- Common -->
+    <string name="btn_ok">OK</string>
+    <string name="logout">Log Out</string>
+    <string name="theme_selection_title">Theme Selection</string>
+    <string name="add_photo">Add Photo</string>
+
+    <!-- Profile Content Descriptions -->
+    <string name="profile_avatar_desc">Profile Photo</string>
+    <string name="profile_chat_desc">Chat</string>
+    <string name="profile_settings_desc">Settings</string>
+    <string name="profile_interest_desc">Interest</string>
+    <string name="profile_edit_photo">Edit Photo</string>
+    <string name="profile_take_photo">Take Photo</string>
+    <string name="profile_choose_gallery">Choose from Gallery</string>
 
 </resources>

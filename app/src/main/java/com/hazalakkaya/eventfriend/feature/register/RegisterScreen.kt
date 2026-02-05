@@ -242,7 +242,7 @@ fun RegisterScreenContent(
                     ) {
                         Icon(
                             imageVector = Icons.Default.CameraAlt,
-                            contentDescription = "Add Photo",
+                            contentDescription = stringResource(R.string.add_photo),
                             tint = Color.White,
                             modifier = Modifier.size(32.dp)
                         )
@@ -251,7 +251,7 @@ fun RegisterScreenContent(
             }
 
             Text(
-                text = "Fotoğraf Ekle",
+                text = stringResource(R.string.add_photo),
                 color = Color.Gray,
                 fontSize = 12.sp,
                 modifier = Modifier.padding(top = 8.dp)

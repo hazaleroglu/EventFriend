@@ -24,6 +24,7 @@ fun UserResponseDto.toDomain(): User = User(
     fullName = fullName,
     username = username,
     email = email,
+    avatarUrl = avatarUrl,
     birthday = birthday,
     phoneNumber = phoneNumber,
     createdAt = createdAt,
@@ -34,6 +35,7 @@ fun PublicUserResponseDto.toDomain(): PublicUser = PublicUser(
     id = id,
     fullName = fullName,
     username = username,
+    avatarUrl = avatarUrl,
     createdAt = createdAt,
     interests = interests
 )
@@ -50,7 +52,8 @@ fun AuthResponseDto.toDomain(): AuthResult = AuthResult(
 fun EventOwnerResponseDto.toDomain(): EventOwner = EventOwner(
     id = id,
     username = username,
-    fullName = fullName
+    fullName = fullName,
+    avatarUrl = avatarUrl
 )
 
 fun EventResponseDto.toDomain(): Event = Event(
