@@ -1,6 +1,5 @@
 package com.hazalakkaya.eventfriend.domain.repository
 
-import android.net.Uri
 import com.hazalakkaya.eventfriend.domain.model.Event
 import com.hazalakkaya.eventfriend.domain.model.Page
 import com.hazalakkaya.eventfriend.domain.model.PublicUser
@@ -17,7 +16,7 @@ interface UserRepository {
         phoneNumber: String? = null,
         interests: List<String>? = null
     ): Result<User>
-    suspend fun uploadProfilePhoto(photoUri: Uri): Result<User>
+    suspend fun updateAvatarUrl(avatarUrl: String): Result<User>
     suspend fun getMyCreatedEvents(page: Int = 0, size: Int = 20): Result<Page<Event>>
     suspend fun getMyJoinedEvents(page: Int = 0, size: Int = 20): Result<Page<Event>>
 }

@@ -28,5 +28,6 @@ data class UpdateUserRequestDto(
     val email: String? = null,
     val birthday: String? = null,
     val phoneNumber: String? = null,
-    val interests: List<String>? = null
+    val interests: List<String>? = null,
+    val avatarUrl: String? = null
 )

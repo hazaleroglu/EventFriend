@@ -1,6 +1,5 @@
 package com.hazalakkaya.eventfriend.di
 
-import android.content.Context
 import com.hazalakkaya.eventfriend.core.util.TokenManager
 import com.hazalakkaya.eventfriend.data.remote.api.ApiService
 import com.hazalakkaya.eventfriend.data.repository.AuthRepositoryImpl
@@ -12,7 +11,6 @@ import com.hazalakkaya.eventfriend.domain.repository.UserRepository
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
-import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.components.SingletonComponent
 import javax.inject.Singleton
 
@@ -30,9 +28,8 @@ object RepositoryModule {
     @Provides
     @Singleton
     fun provideUserRepository(
-        api: ApiService,
-        @ApplicationContext context: Context
-    ): UserRepository = UserRepositoryImpl(api, context)
+        api: ApiService
+    ): UserRepository = UserRepositoryImpl(api)
 
     @Provides
     @Singleton

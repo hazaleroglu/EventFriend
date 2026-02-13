@@ -66,6 +66,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.lifecycle.compose.LifecycleResumeEffect
 import coil.compose.AsyncImage
 import com.hazalakkaya.eventfriend.R
 import com.hazalakkaya.eventfriend.core.ui.components.EventCard
@@ -86,6 +87,11 @@ fun ProfileScreen(
     onLogout: () -> Unit = {}
 ) {
     LogComposableLifecycle("ProfileScreen")
+
+    LifecycleResumeEffect(Unit) {
+        viewModel.loadProfileData()
+        onPauseOrDispose { }
+    }
 
     val currentThemeMode by viewModel.themeMode.collectAsState()
     val uiState by viewModel.uiState.collectAsState()

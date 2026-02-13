@@ -134,7 +134,7 @@ class ProfileViewModel @Inject constructor(
     fun uploadProfilePhoto(photoUri: Uri) {
         viewModelScope.launch {
             _uiState.update { it.copy(isLoading = true) }
-            uploadProfilePhotoUseCase(photoUri)
+            uploadProfilePhotoUseCase(photoUri.toString())
                 .onSuccess { user ->
                     _uiState.update {
                         it.copy(
