@@ -133,9 +133,12 @@ class ProfileViewModel @Inject constructor(
 
     fun uploadProfilePhoto(photoUri: Uri) {
         viewModelScope.launch {
+            println("DEBUG: uploadProfilePhoto called with URI: $photoUri")
+            println("DEBUG: URI as string: ${photoUri.toString()}")
             _uiState.update { it.copy(isLoading = true) }
             uploadProfilePhotoUseCase(photoUri.toString())
                 .onSuccess { user ->
+                    println("DEBUG: Avatar update SUCCESS. avatarUrl: ${user.avatarUrl}")
                     _uiState.update {
                         it.copy(
                             avatarUrl = user.avatarUrl ?: "https://ui-avatars.com/api/?name=${user.username}&background=7C3AED&color=fff",
@@ -144,6 +147,8 @@ class ProfileViewModel @Inject constructor(
                     }
                 }
                 .onFailure { e ->
+                    println("DEBUG: Avatar update FAILED. Error: ${e.message}")
+                    e.printStackTrace()
                     _uiState.update { it.copy(error = e.message, isLoading = false) }
                 }
         }
