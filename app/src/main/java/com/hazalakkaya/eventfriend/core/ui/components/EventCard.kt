@@ -107,7 +107,8 @@ fun EventCard(
                 ) {
                     // Avatar
                     AsyncImage(
-                        model = "https://ui-avatars.com/api/?name=${event.owner.fullName}&background=random", // Placeholder
+                        model = event.owner.avatarUrl
+                            ?: "https://ui-avatars.com/api/?name=${event.owner.fullName}&background=random",
                         contentDescription = event.owner.fullName,
                         modifier = Modifier
                             .size(48.dp)
