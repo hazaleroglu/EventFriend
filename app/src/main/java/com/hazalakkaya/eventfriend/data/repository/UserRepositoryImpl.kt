@@ -8,6 +8,10 @@ import com.hazalakkaya.eventfriend.domain.model.Page
 import com.hazalakkaya.eventfriend.domain.model.PublicUser
 import com.hazalakkaya.eventfriend.domain.model.User
 import com.hazalakkaya.eventfriend.domain.repository.UserRepository
+import okhttp3.MediaType.Companion.toMediaType
+import okhttp3.MultipartBody
+import okhttp3.RequestBody.Companion.asRequestBody
+import java.io.File
 import javax.inject.Inject
 
 class UserRepositoryImpl @Inject constructor(
@@ -68,6 +72,19 @@ class UserRepositoryImpl @Inject constructor(
         }
     }
 
+    override suspend fun uploadAvatar(file: File): Result<User> = safeApiCall {
+        val requestBody = file.asRequestBody("image/*".toMediaType())
+        val part = MultipartBody.Part.createFormData("file", file.name, requestBody)
+        val response = api.uploadAvatar(part)
+        val body = response.body()
+
+        if (response.isSuccessful && body?.success == true && body.data != null) {
+            body.data.toDomain()
+        } else {
+            throw Exception(body?.message ?: "Failed to upload avatar")
+        }
+    }
+
     override suspend fun getMyCreatedEvents(page: Int, size: Int): Result<Page<Event>> = safeApiCall {
         val response = api.getMyCreatedEvents(page, size)
         val body = response.body()
@@ -96,4 +113,3 @@ class UserRepositoryImpl @Inject constructor(
         Result.failure(e)
     }
 }
-

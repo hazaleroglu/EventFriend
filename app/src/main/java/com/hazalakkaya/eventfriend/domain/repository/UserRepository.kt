@@ -4,6 +4,7 @@ import com.hazalakkaya.eventfriend.domain.model.Event
 import com.hazalakkaya.eventfriend.domain.model.Page
 import com.hazalakkaya.eventfriend.domain.model.PublicUser
 import com.hazalakkaya.eventfriend.domain.model.User
+import java.io.File
 
 interface UserRepository {
     suspend fun getCurrentUser(): Result<User>
@@ -17,6 +18,7 @@ interface UserRepository {
         interests: List<String>? = null
     ): Result<User>
     suspend fun updateAvatarUrl(avatarUrl: String): Result<User>
+    suspend fun uploadAvatar(file: File): Result<User>
     suspend fun getMyCreatedEvents(page: Int = 0, size: Int = 20): Result<Page<Event>>
     suspend fun getMyJoinedEvents(page: Int = 0, size: Int = 20): Result<Page<Event>>
 }

@@ -21,8 +21,10 @@ import retrofit2.Response
 import retrofit2.http.Body
 import retrofit2.http.DELETE
 import retrofit2.http.GET
+import retrofit2.http.Multipart
 import retrofit2.http.POST
 import retrofit2.http.PUT
+import retrofit2.http.Part
 import retrofit2.http.Path
 import retrofit2.http.Query
 
@@ -50,6 +52,10 @@ interface ApiService {
 
     @PUT("api/v1/users/me")
     suspend fun updateCurrentUser(@Body request: UpdateUserRequestDto): Response<ApiResponseDto<UserResponseDto>>
+
+    @Multipart
+    @POST("api/v1/users/me/avatar")
+    suspend fun uploadAvatar(@Part file: okhttp3.MultipartBody.Part): Response<ApiResponseDto<UserResponseDto>>
 
     @GET("api/v1/users/{username}")
     suspend fun getPublicProfile(@Path("username") username: String): Response<ApiResponseDto<PublicUserResponseDto>>
