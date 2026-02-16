@@ -3,6 +3,7 @@ package com.hazalakkaya.eventfriend.feature.interests
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.hazalakkaya.eventfriend.core.util.DataStoreManager
+import com.hazalakkaya.eventfriend.domain.usecase.UpdateProfileUseCase
 import com.hazalakkaya.eventfriend.feature.register.InterestCategory
 import com.hazalakkaya.eventfriend.feature.register.InterestItem
 import com.hazalakkaya.eventfriend.feature.register.InterestProvider
@@ -26,8 +27,8 @@ data class InterestsSelectionUiState(
 
 @HiltViewModel
 class InterestsSelectionViewModel @Inject constructor(
-    private val dataStoreManager: DataStoreManager
-    // TODO: Add UpdateInterestsUseCase when API is ready
+    private val dataStoreManager: DataStoreManager,
+    private val updateProfileUseCase: UpdateProfileUseCase
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(InterestsSelectionUiState())
@@ -67,11 +68,15 @@ class InterestsSelectionViewModel @Inject constructor(
         viewModelScope.launch {
             _uiState.update { it.copy(isLoading = true) }
 
-            // TODO: Call API to save interests when ready
-            // For now, just mark as selected in DataStore
-
-            dataStoreManager.setHasSelectedInterests(true)
-            _uiState.update { it.copy(isLoading = false, isSuccess = true) }
+            updateProfileUseCase(interests = currentState.selectedInterestIds.toList())
+                .onSuccess {
+                    dataStoreManager.setHasSelectedInterests(true)
+                    _uiState.update { it.copy(isLoading = false, isSuccess = true) }
+                }
+                .onFailure { e ->
+                    println("DEBUG: saveInterests FAILED: ${e.message}")
+                    _uiState.update { it.copy(isLoading = false, hasError = true) }
+                }
         }
     }
 
@@ -79,3 +84,4 @@ class InterestsSelectionViewModel @Inject constructor(
         _uiState.value = InterestsSelectionUiState(allInterests = InterestProvider.allInterests)
     }
 }
+
