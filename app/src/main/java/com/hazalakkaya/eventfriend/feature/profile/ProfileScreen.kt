@@ -78,6 +78,7 @@ import com.hazalakkaya.eventfriend.core.ui.theme.ThemeMode
 import com.hazalakkaya.eventfriend.core.util.LogComposableLifecycle
 import com.hazalakkaya.eventfriend.domain.model.Event
 import com.hazalakkaya.eventfriend.domain.model.EventOwner
+import com.hazalakkaya.eventfriend.feature.register.InterestProvider
 import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -113,6 +114,7 @@ fun ProfileScreen(
     ProfileScreenContent(
         username = uiState.username,
         avatarUrl = selectedPhotoUri?.toString() ?: uiState.avatarUrl,
+        interests = uiState.interests,
         selectedTab = uiState.selectedTab,
         createdEvents = uiState.createdEvents,
         joinedEvents = uiState.joinedEvents,
@@ -159,6 +161,7 @@ fun ProfileScreen(
 fun ProfileScreenContent(
     username: String,
     avatarUrl: String,
+    interests: List<String>,
     selectedTab: Int,
     createdEvents: List<Event>,
     joinedEvents: List<Event>,
@@ -198,7 +201,7 @@ fun ProfileScreenContent(
         Spacer(modifier = Modifier.height(16.dp))
 
         // Interest Buttons
-        InterestButtons()
+        InterestButtons(interests = interests)
 
         Spacer(modifier = Modifier.height(24.dp))
 
@@ -430,43 +433,32 @@ fun ProfileHeader(
 }
 
 @Composable
-fun InterestButtons() {
+fun InterestButtons(interests: List<String>) {
+    val interestItems = interests.mapNotNull { interestId ->
+        InterestProvider.allInterests.find { it.id == interestId || it.title == interestId }
+    }
+
+    if (interestItems.isEmpty()) return
+
     Row(
-        horizontalArrangement = Arrangement.spacedBy(16.dp),
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        // Interest Button 1
-        Box(
-            modifier = Modifier
-                .size(48.dp)
-                .clip(CircleShape)
-                .background(PurpleAccent)
-                .clickable { /* TODO: Handle interest 1 */ },
-            contentAlignment = Alignment.Center
-        ) {
-            Icon(
-                painter = painterResource(id = R.drawable.ic_launcher_foreground),
-                contentDescription = stringResource(R.string.profile_interest_desc),
-                tint = Color.White,
-                modifier = Modifier.size(24.dp)
-            )
-        }
-
-        // Interest Button 2
-        Box(
-            modifier = Modifier
-                .size(48.dp)
-                .clip(CircleShape)
-                .background(PurpleAccent)
-                .clickable { /* TODO: Handle interest 2 */ },
-            contentAlignment = Alignment.Center
-        ) {
-            Icon(
-                painter = painterResource(id = R.drawable.ic_launcher_foreground),
-                contentDescription = stringResource(R.string.profile_interest_desc),
-                tint = Color.White,
-                modifier = Modifier.size(24.dp)
-            )
+        interestItems.forEach { interest ->
+            Box(
+                modifier = Modifier
+                    .size(48.dp)
+                    .clip(CircleShape)
+                    .background(PurpleAccent),
+                contentAlignment = Alignment.Center
+            ) {
+                Icon(
+                    imageVector = interest.icon,
+                    contentDescription = interest.title,
+                    tint = Color.White,
+                    modifier = Modifier.size(24.dp)
+                )
+            }
         }
     }
 }
@@ -673,6 +665,7 @@ fun ProfileScreenPreview() {
         ProfileScreenContent(
             username = "Doğa Akkaya",
             avatarUrl = "https://ui-avatars.com/api/?name=Doga+Akkaya&background=random",
+            interests = listOf("football", "tennis", "music"),
             selectedTab = 0,
             createdEvents = sampleEvents,
             joinedEvents = sampleEvents.take(1),

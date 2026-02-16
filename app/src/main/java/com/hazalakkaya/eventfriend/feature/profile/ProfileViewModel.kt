@@ -26,6 +26,7 @@ data class ProfileUiState(
     val username: String = "",
     val fullName: String = "",
     val avatarUrl: String = "",
+    val interests: List<String> = emptyList(),
     val selectedTab: Int = 0,
     val createdEvents: List<Event> = emptyList(),
     val joinedEvents: List<Event> = emptyList(),
@@ -79,7 +80,8 @@ class ProfileViewModel @Inject constructor(
                         it.copy(
                             username = user.username,
                             fullName = user.fullName ?: user.username,
-                            avatarUrl = user.avatarUrl ?: "https://ui-avatars.com/api/?name=${user.username}&background=7C3AED&color=fff"
+                            avatarUrl = user.avatarUrl ?: "https://ui-avatars.com/api/?name=${user.username}&background=7C3AED&color=fff",
+                            interests = user.interests
                         )
                     }
                 }
