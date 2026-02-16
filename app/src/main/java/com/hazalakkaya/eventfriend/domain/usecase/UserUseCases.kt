@@ -33,7 +33,7 @@ class UpdateProfileUseCase @Inject constructor(
 class UploadProfilePhotoUseCase @Inject constructor(
     private val userRepository: UserRepository
 ) {
-    suspend operator fun invoke(avatarUrl: String): Result<User> = userRepository.updateAvatarUrl(avatarUrl)
+    suspend operator fun invoke(file: java.io.File): Result<User> = userRepository.uploadAvatar(file)
 }
 
 class GetMyCreatedEventsUseCase @Inject constructor(

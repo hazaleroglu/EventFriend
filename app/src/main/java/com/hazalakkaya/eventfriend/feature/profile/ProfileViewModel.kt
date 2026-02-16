@@ -1,5 +1,6 @@
 package com.hazalakkaya.eventfriend.feature.profile
 
+import android.content.Context
 import android.net.Uri
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -13,6 +14,7 @@ import com.hazalakkaya.eventfriend.domain.usecase.GetMyJoinedEventsUseCase
 import com.hazalakkaya.eventfriend.domain.usecase.LogoutUseCase
 import com.hazalakkaya.eventfriend.domain.usecase.UploadProfilePhotoUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
+import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -20,6 +22,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import java.io.File
 import javax.inject.Inject
 
 data class ProfileUiState(
@@ -37,6 +40,7 @@ data class ProfileUiState(
 
 @HiltViewModel
 class ProfileViewModel @Inject constructor(
+    @ApplicationContext private val context: Context,
     private val dataStoreManager: DataStoreManager,
     private val globalEventManager: GlobalEventManager,
     private val getCurrentUserUseCase: GetCurrentUserUseCase,
@@ -135,24 +139,35 @@ class ProfileViewModel @Inject constructor(
 
     fun uploadProfilePhoto(photoUri: Uri) {
         viewModelScope.launch {
-            println("DEBUG: uploadProfilePhoto called with URI: $photoUri")
-            println("DEBUG: URI as string: ${photoUri.toString()}")
             _uiState.update { it.copy(isLoading = true) }
-            uploadProfilePhotoUseCase(photoUri.toString())
-                .onSuccess { user ->
-                    println("DEBUG: Avatar update SUCCESS. avatarUrl: ${user.avatarUrl}")
-                    _uiState.update {
-                        it.copy(
-                            avatarUrl = user.avatarUrl ?: "https://ui-avatars.com/api/?name=${user.username}&background=7C3AED&color=fff",
-                            isLoading = false
-                        )
+            try {
+                // Convert content:// URI to a temp file
+                val inputStream = context.contentResolver.openInputStream(photoUri)
+                    ?: throw Exception("Cannot open photo file")
+                val tempFile = File(context.cacheDir, "avatar_${System.currentTimeMillis()}.jpg")
+                tempFile.outputStream().use { output -> inputStream.copyTo(output) }
+                inputStream.close()
+
+                uploadProfilePhotoUseCase(tempFile)
+                    .onSuccess { user ->
+                        _uiState.update {
+                            it.copy(
+                                avatarUrl = user.avatarUrl ?: "https://ui-avatars.com/api/?name=${user.username}&background=7C3AED&color=fff",
+                                isLoading = false
+                            )
+                        }
+                        // Trigger refresh to update feed and other screens with new avatar
+                        globalEventManager.triggerRefresh()
                     }
-                }
-                .onFailure { e ->
-                    println("DEBUG: Avatar update FAILED. Error: ${e.message}")
-                    e.printStackTrace()
-                    _uiState.update { it.copy(error = e.message, isLoading = false) }
-                }
+                    .onFailure { e ->
+                        _uiState.update { it.copy(error = e.message, isLoading = false) }
+                    }
+
+                // Clean up temp file
+                tempFile.delete()
+            } catch (e: Exception) {
+                _uiState.update { it.copy(error = e.message, isLoading = false) }
+            }
         }
     }
 }
