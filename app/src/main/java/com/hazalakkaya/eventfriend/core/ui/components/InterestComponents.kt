@@ -1,4 +1,8 @@
-package com.hazalakkaya.eventfriend.feature.register
+package com.hazalakkaya.eventfriend.core.ui.components
+
+import com.hazalakkaya.eventfriend.core.ui.model.InterestCategory
+import com.hazalakkaya.eventfriend.core.ui.model.InterestItem
+import com.hazalakkaya.eventfriend.core.ui.model.InterestProvider
 
 import android.content.res.Configuration
 import androidx.compose.animation.animateColorAsState

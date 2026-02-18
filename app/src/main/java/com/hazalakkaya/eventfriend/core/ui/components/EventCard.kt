@@ -55,6 +55,7 @@ import com.hazalakkaya.eventfriend.core.ui.theme.EventFriendTheme
 import com.hazalakkaya.eventfriend.core.ui.theme.TextFieldBorder
 import com.hazalakkaya.eventfriend.domain.model.Event
 import com.hazalakkaya.eventfriend.domain.model.EventOwner
+import com.hazalakkaya.eventfriend.core.ui.model.InterestProvider
 
 @Composable
 fun EventCard(
@@ -67,6 +68,12 @@ fun EventCard(
         targetValue = if (expanded) 180f else 0f,
         label = "Rotation"
     )
+
+    val interestItem = remember(event.category) {
+        InterestProvider.allInterests.find { it.id == event.category }
+    }
+    val categoryIcon = interestItem?.icon ?: Icons.Default.SportsSoccer
+    val categoryTitle = interestItem?.title ?: event.category
 
     Card(
         modifier = modifier
@@ -85,9 +92,9 @@ fun EventCard(
                     .size(100.dp)
             )
 
-            // Decorative icon in corner (placeholder)
+            // Decorative icon in corner
             Icon(
-                imageVector = Icons.Default.SportsSoccer, // TODO: Dynamic icon based on category
+                imageVector = categoryIcon,
                 contentDescription = null,
                 tint = Color.White.copy(alpha = 0.5f),
                 modifier = Modifier
@@ -156,15 +163,14 @@ fun EventCard(
                 // Title / Category
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Icon(
-                        // TODO: Category icon mapping
-                        imageVector = Icons.Default.SportsSoccer,
+                        imageVector = categoryIcon,
                         contentDescription = null,
                         tint = Color.White,
                         modifier = Modifier.size(20.dp)
                     )
                     Spacer(modifier = Modifier.width(8.dp))
                     Text(
-                        text = event.category,
+                        text = categoryTitle,
                         color = Color.White,
                         fontWeight = FontWeight.Bold,
                         fontSize = 16.sp

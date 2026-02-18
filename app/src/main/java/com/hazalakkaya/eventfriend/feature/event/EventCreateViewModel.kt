@@ -4,8 +4,8 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.hazalakkaya.eventfriend.core.util.GlobalEventManager
 import com.hazalakkaya.eventfriend.domain.usecase.CreateEventUseCase
-import com.hazalakkaya.eventfriend.feature.register.InterestItem
-import com.hazalakkaya.eventfriend.feature.register.InterestProvider
+import com.hazalakkaya.eventfriend.core.ui.model.InterestItem
+import com.hazalakkaya.eventfriend.core.ui.model.InterestProvider
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow

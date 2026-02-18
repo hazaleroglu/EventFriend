@@ -1,4 +1,4 @@
-package com.hazalakkaya.eventfriend.feature.register
+package com.hazalakkaya.eventfriend.core.ui.model
 
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Book

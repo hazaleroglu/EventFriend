@@ -38,10 +38,10 @@ import com.hazalakkaya.eventfriend.core.ui.theme.EventFriendTheme
 import com.hazalakkaya.eventfriend.core.ui.theme.PurpleAccent
 import com.hazalakkaya.eventfriend.core.ui.theme.PurpleLight
 import com.hazalakkaya.eventfriend.core.util.LogComposableLifecycle
-import com.hazalakkaya.eventfriend.feature.register.InterestCategory
-import com.hazalakkaya.eventfriend.feature.register.InterestItem
-import com.hazalakkaya.eventfriend.feature.register.InterestProvider
-import com.hazalakkaya.eventfriend.feature.register.InterestsSection
+import com.hazalakkaya.eventfriend.core.ui.model.InterestCategory
+import com.hazalakkaya.eventfriend.core.ui.model.InterestItem
+import com.hazalakkaya.eventfriend.core.ui.model.InterestProvider
+import com.hazalakkaya.eventfriend.core.ui.components.InterestsSection
 
 @Composable
 fun InterestsSelectionScreen(

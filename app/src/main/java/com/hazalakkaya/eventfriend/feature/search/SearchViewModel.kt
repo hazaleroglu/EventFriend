@@ -5,9 +5,9 @@ import androidx.lifecycle.viewModelScope
 import com.hazalakkaya.eventfriend.domain.model.Event
 import com.hazalakkaya.eventfriend.domain.usecase.GetEventsUseCase
 import com.hazalakkaya.eventfriend.domain.usecase.SearchEventsUseCase
-import com.hazalakkaya.eventfriend.feature.register.InterestCategory
-import com.hazalakkaya.eventfriend.feature.register.InterestItem
-import com.hazalakkaya.eventfriend.feature.register.InterestProvider
+import com.hazalakkaya.eventfriend.core.ui.model.InterestCategory
+import com.hazalakkaya.eventfriend.core.ui.model.InterestItem
+import com.hazalakkaya.eventfriend.core.ui.model.InterestProvider
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay

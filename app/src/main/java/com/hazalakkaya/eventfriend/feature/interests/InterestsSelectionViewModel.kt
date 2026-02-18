@@ -4,9 +4,9 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.hazalakkaya.eventfriend.core.util.DataStoreManager
 import com.hazalakkaya.eventfriend.domain.usecase.UpdateProfileUseCase
-import com.hazalakkaya.eventfriend.feature.register.InterestCategory
-import com.hazalakkaya.eventfriend.feature.register.InterestItem
-import com.hazalakkaya.eventfriend.feature.register.InterestProvider
+import com.hazalakkaya.eventfriend.core.ui.model.InterestCategory
+import com.hazalakkaya.eventfriend.core.ui.model.InterestItem
+import com.hazalakkaya.eventfriend.core.ui.model.InterestProvider
 import com.hazalakkaya.eventfriend.feature.register.MIN_INTERESTS_REQUIRED
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow

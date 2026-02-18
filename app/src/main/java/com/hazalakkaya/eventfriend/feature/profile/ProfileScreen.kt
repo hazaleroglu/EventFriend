@@ -78,7 +78,7 @@ import com.hazalakkaya.eventfriend.core.ui.theme.ThemeMode
 import com.hazalakkaya.eventfriend.core.util.LogComposableLifecycle
 import com.hazalakkaya.eventfriend.domain.model.Event
 import com.hazalakkaya.eventfriend.domain.model.EventOwner
-import com.hazalakkaya.eventfriend.feature.register.InterestProvider
+import com.hazalakkaya.eventfriend.core.ui.model.InterestProvider
 import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)

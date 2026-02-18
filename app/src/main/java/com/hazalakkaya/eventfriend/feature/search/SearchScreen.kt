@@ -57,9 +57,9 @@ import com.hazalakkaya.eventfriend.core.ui.theme.TextFieldBorder
 import com.hazalakkaya.eventfriend.core.util.LogComposableLifecycle
 import com.hazalakkaya.eventfriend.domain.model.Event
 import com.hazalakkaya.eventfriend.domain.model.EventOwner
-import com.hazalakkaya.eventfriend.feature.register.InterestCategory
-import com.hazalakkaya.eventfriend.feature.register.InterestItem
-import com.hazalakkaya.eventfriend.feature.register.InterestProvider
+import com.hazalakkaya.eventfriend.core.ui.model.InterestCategory
+import com.hazalakkaya.eventfriend.core.ui.model.InterestItem
+import com.hazalakkaya.eventfriend.core.ui.model.InterestProvider
 
 @Composable
 fun SearchScreen(
