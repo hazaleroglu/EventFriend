@@ -7,7 +7,7 @@ import com.hazalakkaya.eventfriend.domain.usecase.UpdateProfileUseCase
 import com.hazalakkaya.eventfriend.core.ui.model.InterestCategory
 import com.hazalakkaya.eventfriend.core.ui.model.InterestItem
 import com.hazalakkaya.eventfriend.core.ui.model.InterestProvider
-import com.hazalakkaya.eventfriend.feature.register.MIN_INTERESTS_REQUIRED
+import com.hazalakkaya.eventfriend.core.ui.components.MIN_INTERESTS_REQUIRED
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
